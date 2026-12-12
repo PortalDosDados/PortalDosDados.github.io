@@ -5,10 +5,10 @@
 
 :root {
   /* Tokens RGB para integração com Tailwind (suporte a opacidade /<alpha>) */
-  --c-background: 13 19 34;
-  --c-surface: 13 19 34;
-  --c-surface-dim: 13 19 34;
-  --c-surface-container-lowest: 8 14 29;
+  --c-background: 8 14 29;
+  --c-surface: 8 14 29;
+  --c-surface-dim: 8 14 29;
+  --c-surface-container-lowest: 12 18 34;
   --c-surface-container-low: 21 27 43;
   --c-surface-container: 25 31 47;
   --c-surface-container-high: 36 42 58;
@@ -222,15 +222,59 @@ h1, h2, h3 {
 /* ---------- Cards Estilo Studio Industrial ---------- */
 .card-studio {
   background-color: rgb(var(--c-surface-container));
-  border: 1px solid rgb(var(--c-outline-variant) / 0.4);
-  border-radius: 16px;
+  border: 1px solid rgb(var(--c-outline-variant) / 0.45);
+  border-radius: 10px;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card-studio:hover {
   transform: translateY(-3px);
+  border-color: rgb(var(--c-primary-container) / 0.55);
+  box-shadow: 0 12px 32px -8px rgb(var(--c-primary-container) / 0.16);
+}
+
+/* Barra superior de acento para Pilares de Atuação */
+.pillar-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgb(var(--c-primary-container));
+}
+
+.pillar-mint::before {
+  background: rgb(var(--c-tertiary-container));
+}
+
+.pillar-amber::before {
+  background: rgb(var(--c-secondary-container));
+}
+
+.pillar-cyan::before {
+  background: rgb(var(--c-primary-container));
+}
+
+.pillar-hybrid::before {
+  background: linear-gradient(90deg, rgb(var(--c-primary-container)), rgb(var(--c-tertiary-container)));
+}
+
+/* Faixa institucional (Prova Social) */
+.institution-pill {
+  background-color: rgb(var(--c-surface-container) / 0.7);
+  border: 1px solid rgb(var(--c-outline-variant) / 0.45);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.institution-pill:hover {
   border-color: rgb(var(--c-primary-container) / 0.5);
-  box-shadow: 0 12px 32px -8px rgb(var(--c-primary-container) / 0.18);
 }
 
 .cyan-glow {

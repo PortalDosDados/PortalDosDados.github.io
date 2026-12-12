@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 4. Destaque Ativo de Seção na Navbar (ScrollSpy)
   const navLinks = document.querySelectorAll('.nav-section-link');
-  const observedSections = ['inicio', 'projetos', 'youtube', 'contato']
+  const observedSections = ['inicio', 'solucoes', 'projetos', 'sobre', 'youtube', 'contato']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -138,13 +138,13 @@ document.addEventListener('DOMContentLoaded', () => {
     observedSections.forEach((sec) => observer.observe(sec));
   }
 
-  // 5. Filtro de Projetos Interativo
+  // 5. Filtro de Projetos Interativo (compatível com renderização dinâmica)
   const filterButtons = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
 
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const cat = btn.getAttribute('data-cat');
+      const projectCards = document.querySelectorAll('.project-card');
       filterButtons.forEach((b) => {
         b.classList.remove('bg-primary-container', 'text-on-primary', 'font-semibold');
         b.classList.add('bg-surface-container', 'text-on-surface-variant');
@@ -265,75 +265,117 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 9. Formulário de Contato Interativo (Sem exposição de e-mail / WhatsApp)
+  // 9. Utilitário de Cópia + Botão Copiar E-mail + Formulário Interativo (E-mail / LinkedIn)
+  const copyTextToClipboard = async (text) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (err) {
+        // Fallback abaixo
+      }
+    }
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch (err) {
+      copied = false;
+    }
+    document.body.removeChild(textarea);
+    return copied;
+  };
+
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  if (copyEmailBtn) {
+    const copyEmailLabel = document.getElementById('copyEmailLabel');
+    const copyEmailIcon = document.getElementById('copyEmailIcon');
+    let copyResetTimer = null;
+
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.getAttribute('data-email') || 'morrone.dione@gmail.com';
+      const copied = await copyTextToClipboard(email);
+      if (copyEmailLabel) {
+        copyEmailLabel.textContent = copied ? 'E-mail copiado!' : email;
+      }
+      if (copyEmailIcon && copied) {
+        copyEmailIcon.textContent = 'check';
+      }
+      if (copyResetTimer) clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        if (copyEmailLabel) copyEmailLabel.textContent = 'Copiar E-mail';
+        if (copyEmailIcon) copyEmailIcon.textContent = 'content_copy';
+      }, 2500);
+    });
+  }
+
   const contactForm = document.getElementById('contactInteractiveForm');
   if (contactForm) {
-    const LINKEDIN_URL = 'https://www.linkedin.com/in/dione-nascimento-37287a233/';
+    const contactConfig = (window.PORTFOLIO && window.PORTFOLIO.pt && window.PORTFOLIO.pt.contact) || {};
+    const CONTACT_EMAIL = contactConfig.email || 'morrone.dione@gmail.com';
+    const LINKEDIN_URL = contactConfig.linkedin || 'https://www.linkedin.com/in/dione-nascimento-37287a233/';
+    const feedback = document.getElementById('formFeedbackMessage');
+    const linkedinBtn = document.getElementById('btnSubmitLinkedin');
 
-    const copyTextFallback = (text) => {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      let copied = false;
-      try {
-        copied = document.execCommand('copy');
-      } catch (err) {
-        copied = false;
-      }
-      document.body.removeChild(textarea);
-      return copied;
-    };
-
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    const collectBriefing = () => {
       const name = (document.getElementById('contactName')?.value || '').trim();
       const company = (document.getElementById('contactCompany')?.value || '').trim();
       const subject = (document.getElementById('contactSubject')?.value || '').trim();
       const message = (document.getElementById('contactMessage')?.value || '').trim();
-      const feedback = document.getElementById('formFeedbackMessage');
+      const fullSummary = `Olá Dione! Meu nome é ${name}${company ? ` (${company})` : ''}.\nFrente de interesse: ${subject}.\n\nResumo do desafio:\n${message}`;
+      return { name, company, subject, message, fullSummary };
+    };
 
-      const fullSummary = `Olá Dione! Meu nome é ${name}${company ? ` (${company})` : ''}. Motivo do contato: ${subject}.\n\nMensagem: ${message}`;
-
-      // Abre o LinkedIn de forma síncrona no evento de clique/submit para evitar bloqueio de pop-up
-      const popup = window.open(LINKEDIN_URL, '_blank', 'noopener,noreferrer');
-
-      let copied = false;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          await navigator.clipboard.writeText(fullSummary);
-          copied = true;
-        } catch (err) {
-          copied = copyTextFallback(fullSummary);
-        }
-      } else {
-        copied = copyTextFallback(fullSummary);
-      }
-
-      if (feedback) {
-        feedback.textContent = '';
-        const statusText = copied
-          ? '✓ Mensagem copiada! '
-          : '✓ Mensagem pronta (copie manualmente caso necessário). ';
-        feedback.appendChild(document.createTextNode(statusText));
-
-        if (!popup) {
-          const link = document.createElement('a');
-          link.href = LINKEDIN_URL;
+    const showFeedback = (text, linkHref, linkLabel) => {
+      if (!feedback) return;
+      feedback.textContent = '';
+      feedback.appendChild(document.createTextNode(text));
+      if (linkHref && linkLabel) {
+        const link = document.createElement('a');
+        link.href = linkHref;
+        if (linkHref.startsWith('http')) {
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
-          link.className = 'underline font-semibold ml-1';
-          link.textContent = 'Abrir LinkedIn →';
-          feedback.appendChild(link);
-        } else {
-          feedback.appendChild(document.createTextNode('LinkedIn aberto em nova aba.'));
         }
-
-        feedback.classList.remove('hidden');
+        link.className = 'underline font-semibold ml-1';
+        link.textContent = linkLabel;
+        feedback.appendChild(link);
       }
+      feedback.classList.remove('hidden');
+    };
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { subject, fullSummary } = collectBriefing();
+      const mailSubject = `[Portal dos Dados] ${subject}`;
+      const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(fullSummary)}`;
+
+      await copyTextToClipboard(fullSummary);
+      window.location.href = mailtoHref;
+      showFeedback('✓ Rascunho preparado no seu app de e-mail (e copiado para a área de transferência). ', mailtoHref, 'Abrir e-mail novamente →');
     });
+
+    if (linkedinBtn) {
+      linkedinBtn.addEventListener('click', async () => {
+        if (!contactForm.reportValidity()) return;
+        const { fullSummary } = collectBriefing();
+        const popup = window.open(LINKEDIN_URL, '_blank', 'noopener,noreferrer');
+        const copied = await copyTextToClipboard(fullSummary);
+        const statusText = copied
+          ? '✓ Mensagem copiada! '
+          : '✓ Mensagem pronta (copie manualmente se necessário). ';
+        if (!popup) {
+          showFeedback(statusText, LINKEDIN_URL, 'Abrir LinkedIn →');
+        } else {
+          showFeedback(`${statusText}LinkedIn aberto em nova aba — basta colar e enviar.`);
+        }
+      });
+    }
   }
 });

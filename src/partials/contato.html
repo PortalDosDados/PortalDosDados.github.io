@@ -1,117 +1,129 @@
 <!-- ========================================================================= -->
-<!-- 7. SEÇÃO DE CONTATO INTERATIVO & CONEXÕES PROFISSIONAIS                   -->
+<!-- 9. CTA FINAL DE CONVERSÃO & CONTATO INTERATIVO (E-MAIL + LINKEDIN)        -->
 <!-- ========================================================================= -->
 <section class="section-rim rim-industrial py-16 md:py-24 relative" id="contato">
-  <div class="max-w-7xl mx-auto px-4 md:px-12">
-    <div class="reticle-corner p-8 md:p-12 rounded-2xl bg-surface-container laser-border relative overflow-hidden cyan-glow-subtle">
-      <div class="absolute top-0 right-0 w-80 h-80 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <!-- Banner CTA Destacado -->
+    <div class="p-6 sm:p-10 rounded-xl bg-surface-container border border-outline-variant/60 relative overflow-hidden cyan-glow-subtle">
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-tertiary-container/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="relative z-10">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span>
-          <span class="font-label-caps text-xs text-tertiary tracking-widest uppercase">
-            STATUS // DISPONÍVEL PARA PROJETOS & CONSULTORIA TECH
-          </span>
+        <!-- Cabeçalho de Conversão -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-outline-variant/40">
+          <div class="max-w-2xl">
+            <p class="eyebrow font-label-caps text-tertiary mb-2">PRÓXIMO PASSO // DIAGNÓSTICO TÉCNICO</p>
+            <h2 class="font-headline-lg text-2xl sm:text-3xl text-on-surface font-bold tracking-tight">
+              Precisa estruturar os dados da sua operação ou criar uma solução sob medida?
+            </h2>
+            <p class="font-body-md text-sm sm:text-base text-on-surface-variant mt-2 leading-relaxed">
+              Conte brevemente o cenário da sua manutenção, operação ou BI. Retorno em até 24h úteis para alinharmos uma conversa de diagnóstico.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-body-sm text-sm font-semibold hover:bg-primary-fixed active:scale-[0.98] transition-all cyan-glow-subtle" href="mailto:morrone.dione@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20Diagn%C3%B3stico%20%E2%80%94%20Portal%20dos%20Dados">
+              <span class="material-symbols-outlined text-[18px]">mail</span>
+              <span>Agendar por E-mail</span>
+            </a>
+            <button type="button" id="copyEmailBtn" data-email="morrone.dione@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface hover:border-primary hover:text-primary font-code-md text-xs font-medium active:scale-[0.98] transition-all">
+              <span class="material-symbols-outlined text-[16px]" id="copyEmailIcon">content_copy</span>
+              <span id="copyEmailLabel">Copiar E-mail</span>
+            </button>
+          </div>
         </div>
 
-        <h2 class="font-headline-lg text-2xl md:text-3xl text-on-surface font-bold tracking-tight">
-          Vamos transformar a complexidade da sua operação em soluções digitais?
-        </h2>
-
-        <!-- Formulário Interativo Client-side -->
+        <!-- Formulário + Canais Oficiais -->
         <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <form id="contactInteractiveForm" class="lg:col-span-7 space-y-4 bg-surface-container-lowest/80 p-6 sm:p-8 rounded-2xl laser-border">
-            <div class="font-label-caps text-xs text-primary tracking-wider uppercase mb-2 flex items-center gap-2">
+          <form id="contactInteractiveForm" class="lg:col-span-7 space-y-4 bg-surface-container-lowest/80 p-6 sm:p-7 rounded-xl border border-outline-variant/40">
+            <div class="font-label-caps text-xs text-primary tracking-wider uppercase mb-1 flex items-center gap-2">
               <span class="material-symbols-outlined text-[16px]">terminal</span>
-              CANAL DE SOLICITAÇÃO DIRETA
+              BRIEFING RÁPIDO DO PROJETO
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="contactName" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Seu Nome / Identificação *</label>
-                <input type="text" id="contactName" required placeholder="Ex: Roberto Silva" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/40 focus:border-primary focus:outline-none transition-colors" />
+                <label for="contactName" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Seu Nome *</label>
+                <input type="text" id="contactName" required placeholder="Ex: Roberto Silva" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/50 focus:border-primary focus:outline-none transition-colors" />
               </div>
               <div>
                 <label for="contactCompany" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Empresa / Operação</label>
-                <input type="text" id="contactCompany" placeholder="Ex: Indústria / Logística / Tech" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/40 focus:border-primary focus:outline-none transition-colors" />
+                <input type="text" id="contactCompany" placeholder="Ex: Indústria / Manutenção" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/50 focus:border-primary focus:outline-none transition-colors" />
               </div>
             </div>
 
             <div>
-              <label for="contactSubject" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Objetivo do Contato *</label>
-              <select id="contactSubject" required class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/40 focus:border-primary focus:outline-none transition-colors">
-                <option value="Desenvolvimento de Aplicativos (Web / Mobile / Flutter)">Desenvolvimento de Aplicativos (Web / Mobile / Flutter)</option>
-                <option value="Inteligência de Dados & Dashboards Estratégicos (Power BI / SQL)">Inteligência de Dados & Dashboards Estratégicos (Power BI / SQL)</option>
-                <option value="Automação de Processos, Scripts & Python">Automação de Processos, Scripts & Python</option>
-                <option value="Modelagem de Bancos de Dados & Saneamento de Bases">Modelagem de Bancos de Dados & Saneamento de Bases</option>
-                <option value="Oportunidade Profissional (Tech / Dev / Dados)">Oportunidade Profissional (Tech / Dev / Dados)</option>
-                <option value="Outro Desafio Tecnológico">Outro Desafio Tecnológico</option>
+              <label for="contactSubject" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Frente de Interesse *</label>
+              <select id="contactSubject" required class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/50 focus:border-primary focus:outline-none transition-colors">
+                <option value="BI & Analytics Industrial (Power BI / DAX / Custos)">BI &amp; Analytics Industrial (Power BI / DAX / Custos)</option>
+                <option value="Engenharia de Dados & ETL (Python / SQL / SAP PM / MES)">Engenharia de Dados &amp; ETL (Python / SQL / SAP PM / MES)</option>
+                <option value="Engenharia de Confiabilidade (MTBF / MTTR / Seis Sigma)">Engenharia de Confiabilidade (MTBF / MTTR / Seis Sigma)</option>
+                <option value="Aplicações & Automação (Flutter / Supabase / Power Apps)">Aplicações &amp; Automação (Flutter / Supabase / Power Apps)</option>
+                <option value="Treinamento / Palestra Técnica (In-Company)">Treinamento / Palestra Técnica (In-Company)</option>
+                <option value="Outro Desafio Operacional">Outro Desafio Operacional</option>
               </select>
             </div>
 
             <div>
-              <label for="contactMessage" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Mensagem ou Descrição do Desafio *</label>
-              <textarea id="contactMessage" rows="3" required placeholder="Descreva brevemente o aplicativo, necessidade de dados ou desafio tecnológico da sua operação..." class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/40 focus:border-primary focus:outline-none transition-colors"></textarea>
+              <label for="contactMessage" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Resumo do Desafio *</label>
+              <textarea id="contactMessage" rows="3" required placeholder="Descreva brevemente o objetivo, sistemas envolvidos (SAP, MES, SQL, Excel) ou o prazo esperado..." class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/50 focus:border-primary focus:outline-none transition-colors"></textarea>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <button type="submit" id="btnSubmitContact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-code-md text-xs font-bold cyan-glow hover:bg-primary-fixed active:scale-[0.98] transition-all">
-                <span class="material-symbols-outlined text-[16px]">send</span>
-                <span>Preparar e Enviar via LinkedIn</span>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="submit" id="btnSubmitEmail" data-channel="email" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-body-sm text-xs font-semibold hover:bg-primary-fixed active:scale-[0.98] transition-all cyan-glow-subtle">
+                <span class="material-symbols-outlined text-[16px]">mail</span>
+                <span>Enviar por E-mail</span>
               </button>
-              <span id="formFeedbackMessage" class="text-xs font-label-caps text-tertiary hidden">
-                ✓ Mensagem formatada com sucesso!
-              </span>
+              <button type="button" id="btnSubmitLinkedin" data-channel="linkedin" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container border border-outline-variant/60 text-on-surface hover:border-primary hover:text-primary font-body-sm text-xs font-semibold active:scale-[0.98] transition-all">
+                <span class="material-symbols-outlined text-[16px]">badge</span>
+                <span>Enviar via LinkedIn</span>
+              </button>
             </div>
+
+            <p id="formFeedbackMessage" class="text-xs font-label-caps text-tertiary hidden pt-1" role="status" aria-live="polite"></p>
           </form>
 
-          <!-- Cards de Conexões Oficiais Seguras (Sem WhatsApp nem E-mail) -->
-          <div class="lg:col-span-5 flex flex-col gap-4">
-            <!-- LinkedIn -->
-            <a class="card-studio p-5 flex flex-col justify-between group transition-all" href="https://www.linkedin.com/in/dione-nascimento-37287a233/" target="_blank" rel="noopener noreferrer">
-              <div class="flex items-center justify-between text-tertiary mb-2">
-                <span class="material-symbols-outlined text-[24px]">badge</span>
-                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">open_in_new</span>
-              </div>
-              <div>
-                <div class="text-base text-on-surface font-bold">LinkedIn Oficial</div>
-                <div class="text-xs text-on-surface-variant mt-0.5">Conexão direta e mensagens profissionais</div>
-              </div>
-            </a>
-
-            <!-- GitHub -->
-            <a class="card-studio p-5 flex flex-col justify-between group transition-all" href="https://github.com/PortalDosDados" target="_blank" rel="noopener noreferrer">
+          <!-- Cards de Canais Oficiais -->
+          <div class="lg:col-span-5 flex flex-col gap-3.5">
+            <a class="card-studio p-5 flex flex-col justify-between group" href="mailto:morrone.dione@gmail.com?subject=Contato%20%E2%80%94%20Portal%20dos%20Dados">
               <div class="flex items-center justify-between text-primary mb-2">
-                <span class="material-symbols-outlined text-[24px]">terminal</span>
-                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">open_in_new</span>
-              </div>
-              <div>
-                <div class="text-base text-on-surface font-bold">GitHub / Repositórios</div>
-                <div class="text-xs text-on-surface-variant mt-0.5">Códigos, algoritmos e projetos abertos</div>
-              </div>
-            </a>
-
-            <!-- Acesso ao Currículo Completo -->
-            <a class="card-studio p-5 flex flex-col justify-between group transition-all" href="curriculo.html">
-              <div class="flex items-center justify-between text-on-surface-variant group-hover:text-primary mb-2">
-                <span class="material-symbols-outlined text-[24px]">description</span>
+                <span class="material-symbols-outlined text-[22px]">mail</span>
                 <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
               </div>
               <div>
-                <div class="text-base text-on-surface font-bold">Currículo Web Completo</div>
-                <div class="text-xs text-on-surface-variant mt-0.5">Linha do tempo de 15 anos e certificações</div>
+                <div class="text-sm text-on-surface font-bold">E-mail Profissional</div>
+                <div class="font-code-md text-xs text-primary mt-0.5">morrone.dione@gmail.com</div>
+              </div>
+            </a>
+
+            <a class="card-studio p-5 flex flex-col justify-between group" href="https://www.linkedin.com/in/dione-nascimento-37287a233/" target="_blank" rel="noopener noreferrer">
+              <div class="flex items-center justify-between text-tertiary mb-2">
+                <span class="material-symbols-outlined text-[22px]">badge</span>
+                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">open_in_new</span>
+              </div>
+              <div>
+                <div class="text-sm text-on-surface font-bold">LinkedIn Oficial</div>
+                <div class="text-xs text-on-surface-variant mt-0.5">Conexão direta e networking industrial</div>
+              </div>
+            </a>
+
+            <a class="card-studio p-5 flex flex-col justify-between group" href="https://github.com/PortalDosDados" target="_blank" rel="noopener noreferrer">
+              <div class="flex items-center justify-between text-on-surface-variant group-hover:text-primary mb-2">
+                <span class="material-symbols-outlined text-[22px]">code_blocks</span>
+                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">open_in_new</span>
+              </div>
+              <div>
+                <div class="text-sm text-on-surface font-bold">GitHub · Portal dos Dados</div>
+                <div class="text-xs text-on-surface-variant mt-0.5">Repositórios, scripts e arquitetura aberta</div>
               </div>
             </a>
           </div>
         </div>
 
-        <!-- Telemetria Inferior -->
-        <div class="mt-8 pt-6 border-t border-outline-variant/30 flex flex-wrap items-center justify-between gap-3 text-[11px] font-label-caps text-outline">
-          <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-[14px]">lock</span>
-            <span>PRIVACIDADE &amp; PROTEÇÃO DE DADOS GARANTIDA</span>
-          </div>
-          <span>TEMPO MÉDIO DE RETORNO: &lt; 24 HORAS</span>
+        <!-- Rodapé de SLA -->
+        <div class="mt-8 pt-5 border-t border-outline-variant/30 flex flex-wrap items-center justify-between gap-3 text-[11px] font-label-caps text-outline">
+          <span>FORTALEZA - CE · ATENDIMENTO BRASIL E REMOTO</span>
+          <span>RETORNO MÉDIO: &lt; 24H ÚTEIS</span>
           <span>FUSO: BRASÍLIA (GMT-3)</span>
         </div>
       </div>

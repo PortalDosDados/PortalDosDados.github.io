@@ -13,6 +13,14 @@
 
 const PORTFOLIO = {
   pt: {
+    contact: {
+      email: 'morrone.dione@gmail.com',
+      linkedin: 'https://www.linkedin.com/in/dione-nascimento-37287a233/',
+      github: 'https://github.com/PortalDosDados',
+      youtube: 'https://www.youtube.com/@Portal_dos_Dados',
+      location: 'Fortaleza - CE · Atendimento Brasil e Remoto',
+    },
+
     stats: [
       { value: 15, suffix: '+', label: 'Anos na Indústria' },
       { value: 10, suffix: '', label: 'Anos em Siderurgia' },
@@ -32,9 +40,11 @@ const PORTFOLIO = {
     projects: [
       {
         id: 'seis-sigma-sinterizacao',
+        ref: '008-SIXSIGMA-SINTER-AM',
         featured: true,
         category: 'six-sigma',
         title: 'Aumento da Confiabilidade da Sinterização via Seis Sigma — ArcelorMittal',
+        coauthors: 'Coautoria: Adriano Ferreira Chotoli & Dione Nascimento Morrone',
         problem:
           'Em 2023, a planta de sinterização registrou Working Ratio de 94,9% (437 horas de paradas emergenciais), impactando o fornecimento de sínter ao Alto-Forno e elevando custos operacionais por conta de microparadas por temperatura e quebras mecânicas severas.',
         solution:
@@ -42,6 +52,11 @@ const PORTFOLIO = {
         result:
           'Redução de 72% nas horas de parada emergencial (−214h), salto do nível sigma de 1,80 para 2,78 (redução de 83% dos desvios) e superação da meta com 96,0% de Working Ratio (97,2% no 4ºT). Artigo técnico publicado na ABM Week 9ª edição.',
         highlight: '−72% Paradas',
+        metrics: [
+          { value: '−72%', label: '−214h Emergenciais', tone: 'tertiary' },
+          { value: '2,78 σ', label: '+54% Nível Sigma', tone: 'primary' },
+          { value: '96,0%', label: 'Meta WR Superada', tone: 'neutral' },
+        ],
         tech: ['Seis Sigma (DMAIC)', 'Minitab', 'RCM', 'FMEA', 'Power BI', 'Estatística Industrial'],
         links: [
           {
@@ -53,6 +68,7 @@ const PORTFOLIO = {
       },
       {
         id: 'dashboard-custos-manutencao',
+        ref: '001-BI-CUSTOS-AVINE',
         featured: true,
         category: 'bi',
         title: 'Dashboard de Custos de Manutenção — Avine',
@@ -62,11 +78,18 @@ const PORTFOLIO = {
           'Mapeamento e validação das bases de dados em MySQL e Excel, revisando medidas e regras de negócio existentes. Consolidação da base no MySQL como fonte única de dados, eliminando dependências de planilhas.',
         result:
           'Eliminação de inconsistências causadas por planilhas, aumento da confiabilidade dos indicadores e redução expressiva do tempo necessário para atualização dos dashboards.',
+        highlight: 'Fonte Única SQL',
+        metrics: [
+          { value: '100%', label: 'Base Unificada MySQL', tone: 'primary' },
+          { value: 'Zero', label: 'Planilhas Paralelas', tone: 'tertiary' },
+          { value: 'DAX', label: 'Regras Auditadas', tone: 'neutral' },
+        ],
         tech: ['Power BI', 'DAX', 'MySQL', 'Excel', 'Modelagem Relacional'],
         context: 'Avine · Consultoria PJ',
       },
       {
         id: 'portal-indicadores',
+        ref: '002-BI-PORTAL-AM',
         featured: true,
         category: 'bi',
         title: 'Portal de Indicadores de Manutenção — ArcelorMittal',
@@ -76,25 +99,39 @@ const PORTFOLIO = {
           'Tratamento, padronização e modelagem dimensional dos dados de SAP, MES e SGI, com desenvolvimento de dashboards gerenciais em Power BI para monitoramento de desempenho.',
         result:
           'Centralização das informações, aumento da confiabilidade dos dados, redução do tempo de geração de relatórios e maior agilidade na tomada de decisão da liderança.',
+        highlight: 'SAP · MES · SGI',
+        metrics: [
+          { value: '3 Fontes', label: 'SAP + MES + SGI', tone: 'primary' },
+          { value: 'Star', label: 'Modelo Dimensional', tone: 'tertiary' },
+          { value: 'KPIs', label: 'MTBF · MTTR · Backlog', tone: 'neutral' },
+        ],
         tech: ['Power BI', 'DAX', 'SAP', 'MES', 'SGI', 'Modelagem de Dados'],
         context: 'ArcelorMittal Pecém',
       },
       {
         id: 'pm-mobit',
+        ref: '003-APP-PM-MOBIT',
         featured: true,
         category: 'mobile',
-        title: 'Aplicativo Mobile para Gestão de Manutenção em Campo (PM Mobit)',
+        title: 'PM Mobit — App Mobile para Gestão de Manutenção em Campo',
         problem:
           'Operações de campo e rotinas de manutenção de equipamentos críticos realizadas com formulários manuais em papel, gerando baixa rastreabilidade, atrasos no cumprimento de SLA e falta de visibilidade em tempo real.',
         solution:
           'Desenvolvimento de aplicação móvel corporativa em Flutter e Dart integrada ao Supabase (Auth, Database e Storage). Digitalização completa de rotinas de inspeção, checklists preventivos com captura de evidências fotográficas, abertura automática de ordens corretivas ao detectar itens não conformes, controle rigoroso de SLA e dashboards gerenciais de desempenho operacional.',
         result:
           'Substituição de 100% dos formulários em papel por fluxo digital auditável, detecção precoce de falhas com disparo imediato de corretivas e monitoramento de pontualidade e produtividade da equipe técnica em tempo real.',
+        highlight: '100% Digital',
+        metrics: [
+          { value: '−100%', label: 'Uso de Papel', tone: 'tertiary' },
+          { value: 'SLA', label: 'Controle em Tempo Real', tone: 'primary' },
+          { value: 'Auto OS', label: 'Corretiva Imediata', tone: 'secondary' },
+        ],
         tech: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'Mobile'],
         context: 'Gestão de Manutenção em Campo',
       },
       {
         id: 'gabscan-omr',
+        ref: '004-APP-GABSCAN-OMR',
         featured: true,
         category: 'mobile',
         title: 'GabScan — Corretor Inteligente de Provas OMR (100% Offline-First)',
@@ -105,15 +142,21 @@ const PORTFOLIO = {
         result:
           'Correção instantânea de provas com 100% de operação offline e zero custo de infraestrutura na nuvem, ausência de latência na interface através de Isolates e suíte automatizada com 86 testes (distorções, ruído, rotação) com CI/CD no GitHub Actions.',
         highlight: '100% Offline',
+        metrics: [
+          { value: 'R$ 0', label: 'Custo de Nuvem', tone: 'tertiary' },
+          { value: '86', label: 'Testes Automatizados', tone: 'primary' },
+          { value: 'On-Device', label: 'OMR + OCR ML Kit', tone: 'neutral' },
+        ],
         tech: ['Flutter', 'Dart', 'Google ML Kit', 'Visão Computacional', 'TDD', 'Homografia', 'Isolates'],
         links: [{ label: 'Site Oficial', url: 'https://gabscan.com.br' }],
         context: 'gabscan.com.br · EdTech & Mobile OMR',
       },
       {
         id: 'disponibilidade',
+        ref: '005-PY-DISPONIBILIDADE',
         featured: true,
         category: 'python',
-        title: 'Aplicativo para Cálculo da Disponibilidade dos Equipamentos — ArcelorMittal',
+        title: 'App para Cálculo de Disponibilidade de Equipamentos — ArcelorMittal',
         problem:
           'Extração e tratamento manual recorrente de dados operacionais do sistema MES para cálculo da disponibilidade dos equipamentos industriais.',
         solution:
@@ -121,14 +164,20 @@ const PORTFOLIO = {
         result:
           'Redução de aproximadamente 10 horas/mês em atividades operacionais repetitivas, padronizando métricas de disponibilidade com precisão.',
         highlight: '−10 h/mês',
+        metrics: [
+          { value: '−10h', label: 'Poupadas por Mês', tone: 'tertiary' },
+          { value: 'MES', label: 'Extração Automática', tone: 'primary' },
+          { value: 'Excel', label: 'Exportação Pronta', tone: 'neutral' },
+        ],
         tech: ['Python', 'Pandas', 'MES', 'Excel'],
         context: 'ArcelorMittal Pecém',
       },
       {
         id: 'inconsistencias-contabeis',
+        ref: '006-PY-AUDITORIA-CONTABIL',
         featured: true,
         category: 'python',
-        title: 'Automação em Python para Detecção de Inconsistências Contábeis — ArcelorMittal',
+        title: 'Automação em Python para Inconsistências Contábeis — ArcelorMittal',
         problem:
           'Processo manual e vulnerável a erros na integração e conferência de múltiplas planilhas Excel para validação contábil entre custos fixos e variáveis.',
         solution:
@@ -136,11 +185,17 @@ const PORTFOLIO = {
         result:
           'Redução de aproximadamente 4 horas mensais em atividades operacionais, aumento da confiabilidade dos dados contábeis e maior agilidade e precisão nas análises gerenciais.',
         highlight: '−4 h/mês',
+        metrics: [
+          { value: '−4h', label: 'Poupadas por Mês', tone: 'tertiary' },
+          { value: 'Audit', label: 'Regras de Validação', tone: 'primary' },
+          { value: 'Custos', label: 'Fixos vs. Variáveis', tone: 'secondary' },
+        ],
         tech: ['Python', 'Pandas', 'Excel', 'Regras de Validação', 'Auditoria'],
         context: 'ArcelorMittal Pecém',
       },
       {
         id: 'inconsistencias-requisicoes',
+        ref: '007-PY-REQUISICOES-COMPRA',
         featured: true,
         category: 'python',
         title: 'Automação em Python para Inconsistências em Requisições de Compra — ArcelorMittal',
@@ -151,6 +206,11 @@ const PORTFOLIO = {
         result:
           'Redução de aproximadamente 4 horas mensais de trabalho operacional e mitigação de erros contábeis, garantindo conformidade nos processos de compra e precisão gerencial.',
         highlight: '−4 h/mês',
+        metrics: [
+          { value: '−4h', label: 'Poupadas por Mês', tone: 'tertiary' },
+          { value: 'Proativo', label: 'Detecção de Desvios', tone: 'primary' },
+          { value: 'Power BI', label: 'Painel de Conformidade', tone: 'neutral' },
+        ],
         tech: ['Python', 'Power BI', 'Pandas', 'Centros de Custo', 'Validação'],
         context: 'ArcelorMittal Pecém',
       },
@@ -376,6 +436,11 @@ const PORTFOLIO = {
         icon: 'video',
       },
     ],
+
+    // Depoimentos reais de clientes/gestores.
+    // Enquanto o array estiver vazio, a seção de depoimentos permanece oculta automaticamente.
+    // Formato: { quote: '...', author: 'Nome', role: 'Cargo', company: 'Empresa', avatar: 'assets/img/...' }
+    testimonials: [],
   },
 };
 

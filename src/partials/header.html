@@ -1,63 +1,71 @@
 <!-- ========================================================================= -->
-<!-- 1. NAVBAR (PORTFÓLIO DE SOLUÇÕES & CONSULTOR)                             -->
+<!-- 1. HEADER FIXO (STICKY GLASSMORPHISM — PORTAL DOS DADOS)                  -->
 <!-- ========================================================================= -->
 <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
-<header class="bg-background/90 backdrop-blur-md text-primary sticky top-0 z-50 border-b border-outline-variant/30">
-  <div class="flex justify-between items-center w-full px-4 md:px-12 max-w-7xl mx-auto h-16">
+<header class="bg-background/85 backdrop-blur-md text-primary sticky top-0 z-50 border-b border-outline-variant/40">
+  <div class="flex justify-between items-center w-full px-4 sm:px-6 max-w-6xl mx-auto h-16 gap-4">
     <!-- Brand Logo -->
-    <a class="flex items-center gap-2 group" href="#inicio">
-      <div class="w-8 h-8 rounded-lg bg-surface-container-high border border-primary/40 flex items-center justify-center text-primary group-hover:cyan-glow transition-all">
-        <span class="material-symbols-outlined text-[18px]">precision_manufacturing</span>
+    <a class="flex items-center gap-2.5 group shrink-0" href="#inicio">
+      <div class="w-8 h-8 rounded-lg bg-surface-container border border-primary/40 flex items-center justify-center text-primary group-hover:cyan-glow-subtle transition-all">
+        <span class="material-symbols-outlined text-[18px]">hub</span>
       </div>
-      <div class="flex flex-col">
-        <span class="font-metric-display text-sm text-primary tracking-widest uppercase font-bold">DN // DADOS.IND</span>
-        <span class="font-label-caps text-[9px] text-on-surface-variant uppercase tracking-wider">PORTFÓLIO & ENGENHARIA</span>
+      <div class="flex flex-col leading-tight">
+        <span class="font-headline-sm text-sm text-on-surface tracking-tight font-bold">Portal dos Dados</span>
+        <span class="font-label-caps text-[9px] text-on-surface-variant uppercase tracking-wider">Dione Nascimento · Dados Industriais</span>
       </div>
     </a>
 
-    <!-- Desktop Navigation Links -->
-    <nav aria-label="Navegação Principal" class="hidden lg:flex items-center lg:gap-6 xl:gap-8">
-      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-code-md text-sm hover:text-primary transition-colors" href="#inicio">Início</a>
-      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-code-md text-sm hover:text-primary transition-colors" href="#projetos">Projetos</a>
-      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-code-md text-sm hover:text-primary transition-colors" href="#youtube">YouTube</a>
-      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-code-md text-sm hover:text-primary transition-colors" href="#contato">Contato</a>
+    <!-- Desktop Navigation Links (sem quebra de linha) -->
+    <nav aria-label="Navegação Principal" class="hidden lg:flex items-center gap-5 xl:gap-7">
+      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-body-sm text-sm font-medium hover:text-primary transition-colors" href="#inicio">Início</a>
+      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-body-sm text-sm font-medium hover:text-primary transition-colors" href="#solucoes">Soluções</a>
+      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-body-sm text-sm font-medium hover:text-primary transition-colors" href="#projetos">Projetos</a>
+      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-body-sm text-sm font-medium hover:text-primary transition-colors" href="#sobre">Sobre</a>
+      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-body-sm text-sm font-medium hover:text-primary transition-colors" href="#youtube">YouTube</a>
+      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-body-sm text-sm font-medium hover:text-primary transition-colors" href="#contato">Contato</a>
     </nav>
 
     <!-- Trailing Action Controls -->
-    <div class="flex items-center gap-2.5">
-      <!-- Botão para Currículo Detalhado -->
-      <a class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-high border border-primary/40 text-primary hover:bg-primary-container hover:text-on-primary font-code-md text-xs font-semibold active:scale-[0.98] transition-all" href="curriculo.html">
-        <span class="material-symbols-outlined text-[16px]">description</span>
+    <div class="flex items-center gap-2 shrink-0">
+      <!-- Currículo Web -->
+      <a class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-primary hover:border-primary/50 font-code-md text-xs font-medium transition-all whitespace-nowrap" href="curriculo.html">
+        <span class="material-symbols-outlined text-[15px]">description</span>
         <span>Currículo</span>
       </a>
 
       <!-- Alternador de Tema -->
-      <button aria-label="Alternar Modo de Tema" class="w-9 h-9 rounded bg-surface-container-high laser-border flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-[0.98] transition-all" id="themeToggleBtn">
+      <button aria-label="Alternar Modo de Tema" class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant/50 flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 active:scale-[0.98] transition-all" id="themeToggleBtn">
         <span class="material-symbols-outlined text-[18px]" id="themeIcon">dark_mode</span>
       </button>
 
-      <!-- CTA Contato Rápido -->
-      <a class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary-container text-on-primary font-code-md text-xs font-semibold hover:opacity-95 active:scale-[0.98] transition-transform cyan-glow-subtle" href="#contato">
-        <span class="material-symbols-outlined text-[16px]">chat</span>
-        <span>Falar Comigo</span>
+      <!-- CTA Principal -->
+      <a class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary-container text-on-primary font-body-sm text-xs font-semibold hover:bg-primary-fixed active:scale-[0.98] transition-all cyan-glow-subtle whitespace-nowrap" href="#contato">
+        <span class="material-symbols-outlined text-[16px]">calendar_month</span>
+        <span>Agendar Diagnóstico</span>
       </a>
 
       <!-- Botão Hamburger Mobile -->
-      <button aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menu de navegação" class="lg:hidden w-9 h-9 rounded bg-surface-container-high laser-border flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-[0.98] transition-all" id="mobileMenuBtn">
+      <button aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menu de navegação" class="lg:hidden w-9 h-9 rounded-lg bg-surface-container border border-outline-variant/50 flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-[0.98] transition-all" id="mobileMenuBtn">
         <span class="material-symbols-outlined text-[20px]" id="mobileMenuIcon">menu</span>
       </button>
     </div>
   </div>
 
   <!-- Mobile Navigation Drawer -->
-  <nav aria-label="Menu Mobile" class="hidden lg:hidden border-t border-outline-variant/30 bg-background/95 backdrop-blur-md px-4 py-4 space-y-1" id="mobileMenu">
-    <a class="mobile-nav-link block px-3 py-2 rounded font-code-md text-sm text-on-surface hover:bg-surface-container-high hover:text-primary transition-colors" href="#inicio">Início</a>
-    <a class="mobile-nav-link block px-3 py-2 rounded font-code-md text-sm text-on-surface hover:bg-surface-container-high hover:text-primary transition-colors" href="#projetos">Projetos & Casos</a>
-    <a class="mobile-nav-link block px-3 py-2 rounded font-code-md text-sm text-on-surface hover:bg-surface-container-high hover:text-primary transition-colors" href="#youtube">YouTube & Aulas Práticas</a>
-    <a class="mobile-nav-link block px-3 py-2 rounded font-code-md text-sm text-on-surface hover:bg-surface-container-high hover:text-primary transition-colors" href="#contato">Contato</a>
-    <div class="pt-2 border-t border-outline-variant/30">
-      <a class="mobile-nav-link flex items-center gap-2 px-3 py-2.5 rounded font-code-md text-sm bg-primary-container text-on-primary font-bold" href="curriculo.html">
-        <span class="material-symbols-outlined text-[18px]">description</span>
+  <nav aria-label="Menu Mobile" class="hidden lg:hidden border-t border-outline-variant/40 bg-background/95 backdrop-blur-md px-4 py-4 space-y-1" id="mobileMenu">
+    <a class="mobile-nav-link block px-3 py-2.5 rounded-lg font-body-sm text-sm font-medium text-on-surface hover:bg-surface-container hover:text-primary transition-colors" href="#inicio">Início</a>
+    <a class="mobile-nav-link block px-3 py-2.5 rounded-lg font-body-sm text-sm font-medium text-on-surface hover:bg-surface-container hover:text-primary transition-colors" href="#solucoes">Soluções</a>
+    <a class="mobile-nav-link block px-3 py-2.5 rounded-lg font-body-sm text-sm font-medium text-on-surface hover:bg-surface-container hover:text-primary transition-colors" href="#projetos">Projetos Reais</a>
+    <a class="mobile-nav-link block px-3 py-2.5 rounded-lg font-body-sm text-sm font-medium text-on-surface hover:bg-surface-container hover:text-primary transition-colors" href="#sobre">Arquitetura &amp; Sobre</a>
+    <a class="mobile-nav-link block px-3 py-2.5 rounded-lg font-body-sm text-sm font-medium text-on-surface hover:bg-surface-container hover:text-primary transition-colors" href="#youtube">YouTube &amp; Aulas</a>
+    <a class="mobile-nav-link block px-3 py-2.5 rounded-lg font-body-sm text-sm font-medium text-on-surface hover:bg-surface-container hover:text-primary transition-colors" href="#contato">Contato</a>
+    <div class="pt-3 mt-2 border-t border-outline-variant/30 flex flex-col gap-2">
+      <a class="mobile-nav-link flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg font-body-sm text-sm bg-primary-container text-on-primary font-semibold" href="#contato">
+        <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+        <span>Agendar Diagnóstico</span>
+      </a>
+      <a class="mobile-nav-link flex items-center justify-center gap-2 px-3 py-2 rounded-lg font-code-md text-xs border border-outline-variant/50 text-on-surface-variant" href="curriculo.html">
+        <span class="material-symbols-outlined text-[16px]">description</span>
         <span>Acessar Currículo Completo</span>
       </a>
     </div>
