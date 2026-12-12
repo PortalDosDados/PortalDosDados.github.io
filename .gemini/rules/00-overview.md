@@ -2,16 +2,14 @@
 [package.json] [AGENTS.md] [README.md] [.github/workflows/deploy.yml]
 
 ## Escopo da Aplicação
-- Portfólio profissional de Dione Nascimento (Engenharia & Dados Industriais) [README.md:1-5].
-- Ferramentas web interativas client-side para chão de fábrica e manutenção [README.md:52-56].
-- Portal do Aluno com trilha técnica gamificada e painel de monitoramento docente [README.md:57-59].
+- Portfólio profissional e landing page de Dione Nascimento (Engenharia & Dados Industriais) [README.md:1-5].
+- Página de currículo detalhado (`curriculo.html`) compilada a partir de `src/` [README.md].
 
 ## Stack & Versões Comprovadas
 - Runtime: Node.js 20 (`v20+`) [AGENTS.md:2], [.github/workflows/deploy.yml:30].
 - Dependências Externas: Zero pacotes via npm (`node_modules` inexistente e proibido) [AGENTS.md:2, 18], [package.json].
 - Frontend: HTML5 Semântico, Vanilla JavaScript moderno (client-side puro) [AGENTS.md:2].
-- Estilos & UI: Tailwind CSS (Industrial Tech via CDN) e Chart.js (v4 via CDN) [AGENTS.md:2], [README.md:108].
-- Áudio: Web Audio API nativa do browser em `portal-audio.js` (sem arquivos de áudio) [docs/portal-do-aluno.md:33].
+- Estilos & UI: Tailwind CSS (Industrial Tech via CDN) [AGENTS.md:2], [README.md].
 - Testes: Framework nativo `node:test` e `node:assert/strict` [AGENTS.md:3], [package.json:9].
 
 ## Comandos Fundamentais

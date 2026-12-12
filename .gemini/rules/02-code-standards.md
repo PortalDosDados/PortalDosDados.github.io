@@ -8,7 +8,7 @@
 - [DIRETRIZ] SEMPRE preservar comentários que explicam o *porquê* (fórmulas de engenharia, normas técnicas, restrições e bugs antigos) [AGENTS.md:17].
 
 ## Política Zero Inline
-- [DIRETRIZ] NUNCA utilizar `<script>` ou `<style>` inline em nenhum arquivo HTML (`ferramentas/`, `portal/`, `src/`) [AGENTS.md:7], [tests/paginas-refs.test.js:28-34].
+- [DIRETRIZ] NUNCA utilizar `<script>` ou `<style>` inline em nenhum arquivo HTML (`src/`, `index.html`, `curriculo.html`) [AGENTS.md:7], [tests/paginas-refs.test.js:28-34].
 - [EXCEÇÃO OBSERVADA] Apenas `<script type="application/ld+json">` (metadados estruturados de SEO) é permitido inline [tests/paginas-refs.test.js:30].
 
 ## Engenharia Defensiva & Resiliência
