@@ -6,10 +6,10 @@
 
 (function renderPortfolioContent() {
   const METRIC_TONE_CLASSES = {
-    tertiary: 'text-tertiary',
-    primary: 'text-primary',
-    secondary: 'text-secondary',
-    neutral: 'text-on-surface',
+    tertiary: 'text-[#059669]',
+    primary: 'text-[#0891b2]',
+    secondary: 'text-[#d97706]',
+    neutral: 'text-slate-950',
   };
 
   function createEl(tag, className, textContent) {
@@ -24,25 +24,27 @@
   function buildProjectCard(project) {
     const card = createEl(
       'article',
-      'card-studio overflow-hidden flex flex-col justify-between group project-card'
+      'cut bg-white border-t-4 border-[#0b111e] flex flex-col justify-between group project-card transition-colors'
     );
     card.setAttribute('data-category', project.category);
 
-    // Barra técnica superior
+    // Barra superior editorial limpa
     const topBar = createEl(
       'div',
-      'bg-surface-container-high/80 px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/40'
+      'px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100'
     );
-    const refBox = createEl('div', 'flex items-center gap-2 font-label-caps text-[11px] text-primary');
-    refBox.appendChild(createEl('span', 'material-symbols-outlined text-[15px]', 'verified'));
-    refBox.appendChild(createEl('span', '', `REF // ${project.ref || project.id.toUpperCase()}`));
-    topBar.appendChild(refBox);
+    const contextLabel = createEl(
+      'span',
+      'font-label-caps text-[11px] text-slate-500 uppercase tracking-wider font-semibold',
+      project.context || project.ref || project.id.toUpperCase()
+    );
+    topBar.appendChild(contextLabel);
 
-    if (project.highlight || project.context) {
+    if (project.highlight) {
       const badge = createEl(
         'span',
-        'font-label-caps text-[10px] px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-tertiary border border-tertiary/30 font-semibold',
-        project.highlight || project.context
+        'cut-sm bg-[#0b111e] text-[#22d3ee] px-2.5 py-0.5 font-label-caps text-[10px] font-bold uppercase tracking-wider',
+        project.highlight
       );
       topBar.appendChild(badge);
     }
@@ -50,7 +52,7 @@
 
     // Preview opcional (exibido automaticamente se project.image for informado)
     if (project.image) {
-      const mediaWrap = createEl('div', 'relative aspect-video bg-surface-container-lowest border-b border-outline-variant/30 overflow-hidden');
+      const mediaWrap = createEl('div', 'relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden');
       const img = createEl('img', 'w-full h-full object-cover');
       img.src = project.image;
       img.alt = `Preview do projeto ${project.title}`;
@@ -63,64 +65,54 @@
     const body = createEl('div', 'p-6 flex-1 flex flex-col gap-4');
 
     const titleWrap = createEl('div');
-    if (project.context) {
-      titleWrap.appendChild(
-        createEl('span', 'font-label-caps text-[10px] text-outline uppercase tracking-wider block mb-1', project.context)
-      );
-    }
     titleWrap.appendChild(
-      createEl('h3', 'text-lg md:text-xl text-on-surface font-bold leading-snug group-hover:text-primary transition-colors', project.title)
+      createEl('h3', 'text-xl text-slate-950 font-bold leading-snug group-hover:text-[#0891b2] transition-colors', project.title)
     );
     if (project.coauthors) {
       titleWrap.appendChild(
-        createEl('span', 'font-code-md text-[11px] text-primary/90 font-medium mt-1 inline-block', project.coauthors)
+        createEl('span', 'font-code-md text-[11px] text-[#0891b2] font-medium mt-1 inline-block', project.coauthors)
       );
     }
     body.appendChild(titleWrap);
 
-    // Problema e Solução
-    const narrative = createEl('div', 'space-y-2.5 text-sm');
+    // Problema e Solução (limpos, sem excesso de caixas)
+    const narrative = createEl('div', 'space-y-3 text-sm');
 
-    const problemBox = createEl('div', 'p-3 rounded-lg bg-surface-container-lowest/75 border-l-2 border-secondary-container');
+    const problemBox = createEl('div', 'pl-3.5 border-l-2 border-[#d97706]');
     problemBox.appendChild(
-      createEl('span', 'font-label-caps text-[10px] text-secondary block uppercase tracking-wider mb-0.5', 'Desafio')
+      createEl('span', 'font-label-caps text-[10px] text-[#d97706] block uppercase tracking-wider font-bold mb-0.5', 'Desafio')
     );
-    problemBox.appendChild(createEl('p', 'text-on-surface-variant leading-relaxed text-[13px]', project.problem));
+    problemBox.appendChild(createEl('p', 'text-slate-600 leading-relaxed text-[13.5px]', project.problem));
     narrative.appendChild(problemBox);
 
-    const solutionBox = createEl('div', 'p-3 rounded-lg bg-surface-container-lowest/75 border-l-2 border-primary-container');
+    const solutionBox = createEl('div', 'pl-3.5 border-l-2 border-[#0891b2]');
     solutionBox.appendChild(
-      createEl('span', 'font-label-caps text-[10px] text-primary block uppercase tracking-wider mb-0.5', 'Solução Aplicada')
+      createEl('span', 'font-label-caps text-[10px] text-[#0891b2] block uppercase tracking-wider font-bold mb-0.5', 'Solução Aplicada')
     );
-    solutionBox.appendChild(createEl('p', 'text-on-surface-variant leading-relaxed text-[13px]', project.solution));
+    solutionBox.appendChild(createEl('p', 'text-slate-600 leading-relaxed text-[13.5px]', project.solution));
     narrative.appendChild(solutionBox);
 
     body.appendChild(narrative);
 
     // Métricas verificadas
     if (Array.isArray(project.metrics) && project.metrics.length > 0) {
-      const metricsWrap = createEl('div', 'mt-auto pt-1');
-      metricsWrap.appendChild(
-        createEl('span', 'font-label-caps text-[10px] text-outline uppercase tracking-wider block mb-2', 'Resultados & Entregas //')
-      );
-      const metricsGrid = createEl('div', 'grid grid-cols-3 gap-2');
+      const metricsGrid = createEl('div', 'mt-auto pt-3 grid grid-cols-3 gap-2.5');
       project.metrics.forEach((metric) => {
-        const cell = createEl('div', 'p-2.5 rounded-lg bg-surface-container-high/70 border border-outline-variant/40 text-center');
-        const toneClass = METRIC_TONE_CLASSES[metric.tone] || 'text-on-surface';
-        cell.appendChild(createEl('div', `font-metric-display text-sm sm:text-base font-bold ${toneClass}`, metric.value));
-        cell.appendChild(createEl('div', 'font-label-caps text-[9px] text-on-surface-variant uppercase mt-0.5 leading-tight', metric.label));
+        const cell = createEl('div', 'p-3 bg-slate-50 border border-slate-200/80 text-center');
+        const toneClass = METRIC_TONE_CLASSES[metric.tone] || 'text-slate-950';
+        cell.appendChild(createEl('div', `font-metric-display text-sm sm:text-base font-extrabold ${toneClass}`, metric.value));
+        cell.appendChild(createEl('div', 'font-label-caps text-[9px] text-slate-500 uppercase mt-0.5 leading-tight', metric.label));
         metricsGrid.appendChild(cell);
       });
-      metricsWrap.appendChild(metricsGrid);
-      body.appendChild(metricsWrap);
+      body.appendChild(metricsGrid);
     }
 
     // Rodapé do Card: Tecnologias + Links
-    const cardFooter = createEl('div', 'pt-3 border-t border-outline-variant/30 flex flex-wrap items-center justify-between gap-3');
+    const cardFooter = createEl('div', 'pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3');
     const techList = createEl('div', 'flex flex-wrap gap-1.5');
     (project.tech || []).slice(0, 5).forEach((techName) => {
       techList.appendChild(
-        createEl('span', 'px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/40 font-label-caps text-[10px] text-on-surface-variant', techName)
+        createEl('span', 'px-2 py-0.5 bg-slate-100 text-slate-700 font-label-caps text-[10px] font-medium', techName)
       );
     });
     cardFooter.appendChild(techList);
@@ -130,7 +122,7 @@
       project.links.forEach((item) => {
         const anchor = createEl(
           'a',
-          'inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-primary-container/15 border border-primary/40 text-primary hover:bg-primary-container hover:text-on-primary font-code-md text-[11px] font-semibold transition-colors'
+          'inline-flex items-center gap-1.5 px-3.5 py-1.5 cut-sm border border-slate-900 text-slate-950 hover:bg-slate-950 hover:text-white font-body-sm text-xs font-bold transition-colors'
         );
         anchor.href = item.url;
         anchor.target = '_blank';
@@ -148,23 +140,23 @@
   }
 
   function buildTestimonialCard(item) {
-    const card = createEl('blockquote', 'card-studio p-6 flex flex-col justify-between gap-4');
-    const quoteText = createEl('p', 'text-sm text-on-surface-variant leading-relaxed', `“${item.quote}”`);
+    const card = createEl('blockquote', 'cut bg-white p-6 flex flex-col justify-between gap-4 border-t-4 border-[#0891b2]');
+    const quoteText = createEl('p', 'text-sm text-slate-700 leading-relaxed italic', `“${item.quote}”`);
     card.appendChild(quoteText);
 
-    const footer = createEl('footer', 'pt-3 border-t border-outline-variant/30 flex items-center gap-3');
+    const footer = createEl('footer', 'pt-3 border-t border-slate-200 flex items-center gap-3');
     if (item.avatar) {
-      const avatar = createEl('img', 'w-10 h-10 rounded-full object-cover border border-outline-variant/50');
+      const avatar = createEl('img', 'w-10 h-10 rounded-full object-cover border border-slate-200');
       avatar.src = item.avatar;
       avatar.alt = `Foto de ${item.author}`;
       avatar.loading = 'lazy';
       footer.appendChild(avatar);
     }
     const meta = createEl('div');
-    meta.appendChild(createEl('div', 'text-sm font-bold text-on-surface', item.author));
+    meta.appendChild(createEl('div', 'text-sm font-bold text-slate-950', item.author));
     const roleCompany = [item.role, item.company].filter(Boolean).join(' · ');
     if (roleCompany) {
-      meta.appendChild(createEl('div', 'font-label-caps text-[10px] text-primary uppercase', roleCompany));
+      meta.appendChild(createEl('div', 'font-label-caps text-[10px] text-[#0891b2] uppercase font-semibold', roleCompany));
     }
     footer.appendChild(meta);
     card.appendChild(footer);

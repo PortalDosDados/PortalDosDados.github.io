@@ -24,7 +24,7 @@
   <!-- Fonts & Material Symbols -->
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 
   <!-- Estilos Compartilhados e Tokens de Tema -->
@@ -86,916 +86,723 @@
     }
   </script>
 </head>
-<body class="bg-background text-on-surface font-body-md antialiased blueprint-grid selection:bg-primary-container selection:text-on-primary-container">
+<body class="bg-[#0b111e] text-[#f1f5f9] font-body-md antialiased selection:bg-[#22d3ee] selection:text-[#08101c]">
 <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 <!-- ========================================================================= -->
-<!-- 1. HEADER FIXO (STICKY GLASSMORPHISM — PORTAL DOS DADOS)                  -->
+<!-- 1. HEADER FIXO (ESTILO EDITORIAL ESCURO — PORTAL DOS DADOS)               -->
 <!-- ========================================================================= -->
 <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
-<header class="bg-background/85 backdrop-blur-md text-primary sticky top-0 z-50 border-b border-outline-variant/40">
-  <div class="flex justify-between items-center w-full px-4 sm:px-6 max-w-6xl mx-auto h-16 gap-4">
-    <!-- Brand Logo -->
-    <a class="flex items-center gap-2.5 group shrink-0" href="#inicio">
-      <div class="w-8 h-8 rounded-lg bg-surface-container border border-primary/40 flex items-center justify-center text-primary group-hover:cyan-glow-subtle transition-all">
-        <span class="material-symbols-outlined text-[18px]">hub</span>
+<header class="bg-[#0b111e]/95 backdrop-blur-md text-slate-100 sticky top-0 z-50 border-b border-slate-800/80">
+  <div class="flex justify-between items-center w-full px-4 sm:px-8 max-w-7xl mx-auto h-[72px] gap-4">
+    <!-- Brand Logo Geométrico -->
+    <a class="flex items-center gap-3 group shrink-0" href="#inicio">
+      <div class="w-9 h-9 cut-sm bg-[#22d3ee] text-[#08101c] flex items-center justify-center font-bold transition-transform group-hover:scale-105">
+        <span class="material-symbols-outlined text-[20px]">hub</span>
       </div>
-      <div class="flex flex-col leading-tight">
-        <span class="font-headline-sm text-sm text-on-surface tracking-tight font-bold">Portal dos Dados</span>
-        <span class="font-label-caps text-[9px] text-on-surface-variant uppercase tracking-wider">Dione Nascimento · Dados Industriais</span>
+      <div class="flex flex-col leading-none">
+        <span class="font-display-xl text-sm sm:text-[15px] text-white tracking-wider uppercase font-extrabold">PORTAL DOS DADOS</span>
+        <span class="font-label-caps text-[9px] text-slate-400 uppercase tracking-widest mt-1">DIONE NASCIMENTO</span>
       </div>
     </a>
 
-    <!-- Desktop Navigation Links (sem quebra de linha) -->
-    <nav aria-label="Navegação Principal" class="hidden lg:flex items-center gap-5 xl:gap-7">
-      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-body-sm text-sm font-medium hover:text-primary transition-colors" href="#inicio">Início</a>
-      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-body-sm text-sm font-medium hover:text-primary transition-colors" href="#solucoes">Soluções</a>
-      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-body-sm text-sm font-medium hover:text-primary transition-colors" href="#projetos">Projetos</a>
-      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-body-sm text-sm font-medium hover:text-primary transition-colors" href="#sobre">Sobre</a>
-      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-body-sm text-sm font-medium hover:text-primary transition-colors" href="#youtube">YouTube</a>
-      <a class="nav-section-link whitespace-nowrap text-on-surface-variant font-body-sm text-sm font-medium hover:text-primary transition-colors" href="#contato">Contato</a>
+    <!-- Desktop Navigation Links -->
+    <nav aria-label="Navegação Principal" class="hidden lg:flex items-center gap-7">
+      <a class="nav-section-link nav-editorial whitespace-nowrap text-slate-300 text-sm font-medium" href="#solucoes">Soluções</a>
+      <a class="nav-section-link nav-editorial whitespace-nowrap text-slate-300 text-sm font-medium" href="#especialidades">Especialidades</a>
+      <a class="nav-section-link nav-editorial whitespace-nowrap text-slate-300 text-sm font-medium" href="#projetos">Projetos</a>
+      <a class="nav-section-link nav-editorial whitespace-nowrap text-slate-300 text-sm font-medium" href="#sobre">Sobre</a>
+      <a class="nav-section-link nav-editorial whitespace-nowrap text-slate-300 text-sm font-medium" href="#youtube">YouTube</a>
+      <a class="nav-editorial whitespace-nowrap text-slate-300 text-sm font-medium" href="curriculo.html">Currículo</a>
     </nav>
 
-    <!-- Trailing Action Controls -->
-    <div class="flex items-center gap-2 shrink-0">
-      <!-- Currículo Web -->
-      <a class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-primary hover:border-primary/50 font-code-md text-xs font-medium transition-all whitespace-nowrap" href="curriculo.html">
-        <span class="material-symbols-outlined text-[15px]">description</span>
-        <span>Currículo</span>
-      </a>
-
-      <!-- Alternador de Tema -->
-      <button aria-label="Alternar Modo de Tema" class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant/50 flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 active:scale-[0.98] transition-all" id="themeToggleBtn">
-        <span class="material-symbols-outlined text-[18px]" id="themeIcon">dark_mode</span>
-      </button>
-
-      <!-- CTA Principal -->
-      <a class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary-container text-on-primary font-body-sm text-xs font-semibold hover:bg-primary-fixed active:scale-[0.98] transition-all cyan-glow-subtle whitespace-nowrap" href="#contato">
-        <span class="material-symbols-outlined text-[16px]">calendar_month</span>
-        <span>Agendar Diagnóstico</span>
+    <!-- Trailing Actions -->
+    <div class="flex items-center gap-3 shrink-0">
+      <a class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 cut-sm bg-[#22d3ee] text-[#08101c] text-sm font-bold hover:bg-[#67e8f9] active:scale-[0.98] transition-all whitespace-nowrap" href="#contato">
+        <span>Fale Conosco</span>
       </a>
 
       <!-- Botão Hamburger Mobile -->
-      <button aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menu de navegação" class="lg:hidden w-9 h-9 rounded-lg bg-surface-container border border-outline-variant/50 flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-[0.98] transition-all" id="mobileMenuBtn">
-        <span class="material-symbols-outlined text-[20px]" id="mobileMenuIcon">menu</span>
+      <button aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menu de navegação" class="lg:hidden w-10 h-10 cut-sm bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-200 hover:text-[#22d3ee] transition-colors" id="mobileMenuBtn">
+        <span class="material-symbols-outlined text-[22px]" id="mobileMenuIcon">menu</span>
       </button>
     </div>
   </div>
 
   <!-- Mobile Navigation Drawer -->
-  <nav aria-label="Menu Mobile" class="hidden lg:hidden border-t border-outline-variant/40 bg-background/95 backdrop-blur-md px-4 py-4 space-y-1" id="mobileMenu">
-    <a class="mobile-nav-link block px-3 py-2.5 rounded-lg font-body-sm text-sm font-medium text-on-surface hover:bg-surface-container hover:text-primary transition-colors" href="#inicio">Início</a>
-    <a class="mobile-nav-link block px-3 py-2.5 rounded-lg font-body-sm text-sm font-medium text-on-surface hover:bg-surface-container hover:text-primary transition-colors" href="#solucoes">Soluções</a>
-    <a class="mobile-nav-link block px-3 py-2.5 rounded-lg font-body-sm text-sm font-medium text-on-surface hover:bg-surface-container hover:text-primary transition-colors" href="#projetos">Projetos Reais</a>
-    <a class="mobile-nav-link block px-3 py-2.5 rounded-lg font-body-sm text-sm font-medium text-on-surface hover:bg-surface-container hover:text-primary transition-colors" href="#sobre">Arquitetura &amp; Sobre</a>
-    <a class="mobile-nav-link block px-3 py-2.5 rounded-lg font-body-sm text-sm font-medium text-on-surface hover:bg-surface-container hover:text-primary transition-colors" href="#youtube">YouTube &amp; Aulas</a>
-    <a class="mobile-nav-link block px-3 py-2.5 rounded-lg font-body-sm text-sm font-medium text-on-surface hover:bg-surface-container hover:text-primary transition-colors" href="#contato">Contato</a>
-    <div class="pt-3 mt-2 border-t border-outline-variant/30 flex flex-col gap-2">
-      <a class="mobile-nav-link flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg font-body-sm text-sm bg-primary-container text-on-primary font-semibold" href="#contato">
-        <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+  <nav aria-label="Menu Mobile" class="hidden lg:hidden border-t border-slate-800 bg-[#0b111e] px-4 py-5 space-y-1" id="mobileMenu">
+    <a class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-200 hover:text-[#22d3ee]" href="#inicio">Início</a>
+    <a class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-200 hover:text-[#22d3ee]" href="#solucoes">Soluções</a>
+    <a class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-200 hover:text-[#22d3ee]" href="#especialidades">Especialidades</a>
+    <a class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-200 hover:text-[#22d3ee]" href="#projetos">Projetos Reais</a>
+    <a class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-200 hover:text-[#22d3ee]" href="#sobre">Arquitetura &amp; Sobre</a>
+    <a class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-200 hover:text-[#22d3ee]" href="#youtube">YouTube &amp; Aulas</a>
+    <a class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-200 hover:text-[#22d3ee]" href="curriculo.html">Currículo Completo</a>
+    <div class="pt-4 mt-2 border-t border-slate-800">
+      <a class="mobile-nav-link flex items-center justify-center gap-2 px-4 py-3 cut-sm bg-[#22d3ee] text-[#08101c] text-sm font-bold" href="#contato">
         <span>Agendar Diagnóstico</span>
-      </a>
-      <a class="mobile-nav-link flex items-center justify-center gap-2 px-3 py-2 rounded-lg font-code-md text-xs border border-outline-variant/50 text-on-surface-variant" href="curriculo.html">
-        <span class="material-symbols-outlined text-[16px]">description</span>
-        <span>Acessar Currículo Completo</span>
       </a>
     </div>
   </nav>
 </header>
 <main id="main-content">
 <!-- ========================================================================= -->
-<!-- 2. HERO SECTION (VALOR B2B + CREDIBILIDADE TÉCNICA)                       -->
+<!-- 2. HERO SECTION (DARK CAVE + ASSIMÉTRICO + MÉTRICAS DISPLAY)              -->
 <!-- ========================================================================= -->
-<section class="section-rim rim-industrial relative pt-12 pb-16 md:pt-20 md:pb-24 border-b border-outline-variant/30" id="inicio">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <!-- Coluna Esquerda: Proposta de Valor e CTAs -->
-      <div class="lg:col-span-7 flex flex-col space-y-6">
-        <!-- Badge de Status -->
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant/50 w-fit">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
-          </span>
-          <span class="font-label-caps text-[11px] text-tertiary tracking-wider uppercase font-semibold">
-            Disponível para Projetos &amp; Consultoria
+<section class="surface-cave relative overflow-hidden pt-14 pb-0 md:pt-20" id="inicio">
+  <!-- Facho de luz sutil atrás do conteúdo -->
+  <div class="hero-beam absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+      <!-- Coluna Esquerda (~58%): Eyebrow Âmbar, H1 Display, CTAs e Métricas -->
+      <div class="lg:col-span-7 flex flex-col pb-14 md:pb-20">
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <p class="text-sm sm:text-base font-semibold text-[#fbbf24] tracking-wide">
+            Consultoria em Dados Industriais &amp; Confiabilidade
+          </p>
+          <span class="cut-sm bg-[#fbbf24]/15 text-[#fbbf24] px-2.5 py-0.5 font-label-caps text-[10px] font-bold uppercase tracking-wider">
+            Disponível
           </span>
         </div>
 
-        <!-- H1 Único Orientado a Resultado -->
-        <h1 class="font-display-xl text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-5xl leading-[1.22] sm:leading-[1.2] lg:leading-[1.18] xl:leading-[1.16] text-on-surface font-bold tracking-tight">
-          Transformo dados industriais em
-          <span class="text-primary">confiabilidade, disponibilidade</span>
-          e redução de custos.
+        <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.15] sm:leading-[1.14] lg:leading-[1.12] text-white font-bold tracking-tight">
+          Transformo dados industriais em confiabilidade e redução de custos.
         </h1>
 
-        <!-- Subtítulo Executivo -->
-        <p class="font-body-lg text-base md:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
-          15 anos de experiência industrial (10 anos no setor siderúrgico) integrando
-          <strong class="text-on-surface font-semibold">SAP PM, MES, Power BI, Python e Apps de campo</strong>
-          para eliminar retrabalho manual, reduzir paradas emergenciais e dar previsibilidade à manutenção e operação.
+        <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed mt-6">
+          15 anos de experiência no chão de fábrica e na siderurgia integrando
+          <strong class="text-white font-semibold">SAP PM, MES, Power BI, Python e Apps de campo</strong>
+          para eliminar retrabalho manual e dar previsibilidade à operação.
         </p>
 
-        <!-- CTAs Principais -->
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary-container text-on-primary font-body-sm text-sm font-semibold cyan-glow hover:bg-primary-fixed active:scale-[0.98] transition-all" href="#contato">
-            <span class="material-symbols-outlined text-[18px]">calendar_month</span>
-            <span>Agendar Diagnóstico</span>
+        <!-- CTAs Chanfrados -->
+        <div class="flex flex-wrap items-center gap-4 mt-8">
+          <a class="inline-flex items-center gap-2 px-7 py-3.5 cut-sm bg-[#22d3ee] text-[#08101c] text-sm sm:text-base font-bold hover:bg-[#67e8f9] active:scale-[0.98] transition-all" href="#contato">
+            <span>Vamos conversar</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
           </a>
-          <a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-transparent border border-outline-variant text-on-surface font-body-sm text-sm font-semibold hover:border-primary hover:text-primary active:scale-[0.98] transition-all" href="#projetos">
-            <span class="material-symbols-outlined text-[18px]">cases</span>
-            <span>Ver Projetos Reais</span>
+          <a class="inline-flex items-center gap-2 px-6 py-3.5 cut-sm border border-slate-600 text-slate-100 text-sm sm:text-base font-semibold hover:border-[#22d3ee] hover:text-[#22d3ee] active:scale-[0.98] transition-all" href="#projetos">
+            <span>Ver projetos reais</span>
           </a>
         </div>
 
-        <!-- Faixa Rápida de Telemetria / Stack -->
-        <div class="pt-4 border-t border-outline-variant/30 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-label-caps text-on-surface-variant">
-          <span class="inline-flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
-            15+ anos na indústria
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-            10 anos em siderurgia
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
-            Power BI · Python · SAP PM · Flutter
-          </span>
-        </div>
-
-        <!-- Conexões Oficiais -->
-        <div class="flex flex-wrap items-center gap-2.5 pt-1">
-          <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-surface-container/70 border border-outline-variant/40 hover:border-primary text-on-surface-variant hover:text-primary text-xs font-label-sm transition-colors" href="https://www.linkedin.com/in/dione-nascimento-37287a233/" target="_blank" rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[15px]">badge</span>
-            <span>LinkedIn</span>
-          </a>
-          <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-surface-container/70 border border-outline-variant/40 hover:border-primary text-on-surface-variant hover:text-primary text-xs font-label-sm transition-colors" href="https://github.com/PortalDosDados" target="_blank" rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[15px]">code_blocks</span>
-            <span>GitHub</span>
-          </a>
-          <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-surface-container/70 border border-outline-variant/40 hover:border-secondary text-on-surface-variant hover:text-secondary text-xs font-label-sm transition-colors" href="https://www.youtube.com/@Portal_dos_Dados" target="_blank" rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[15px]">smart_display</span>
-            <span>YouTube · Portal dos Dados</span>
-          </a>
+        <!-- Faixa de Métricas Display (separada por borda superior sutil) -->
+        <div class="mt-12 pt-8 border-t border-slate-800 grid grid-cols-3 gap-6 max-w-2xl">
+          <div>
+            <div class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">15+</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Anos na indústria</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">50+</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Soluções de BI e automação</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">4+</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Anos capacitando profissionais</div>
+          </div>
         </div>
       </div>
 
-      <!-- Coluna Direita: Foto Profissional em Moldura Técnica Limpa -->
-      <div class="lg:col-span-5 relative w-full max-w-md mx-auto lg:max-w-none" id="perfil-hud">
-        <div class="relative rounded-xl bg-surface-container border border-outline-variant/60 overflow-hidden shadow-2xl">
-          <!-- Cabeçalho Técnico Minimalista -->
-          <div class="bg-surface-container-lowest/90 px-4 py-2.5 flex items-center justify-between border-b border-outline-variant/40">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-tertiary"></span>
-              <span class="font-label-caps text-[10px] text-primary tracking-widest font-semibold">DIONE NASCIMENTO // ESPECIALISTA</span>
-            </div>
-            <span class="font-label-caps text-[10px] text-outline">FORTALEZA · CE</span>
-          </div>
-
-          <!-- Foto -->
-          <div class="relative bg-surface-container-lowest overflow-hidden">
-            <img alt="Foto profissional de Dione Nascimento, fundador do Portal dos Dados" class="w-full h-auto object-cover max-h-[430px]" height="600" src="assets/img/EU.jpg" width="600"/>
-            <div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent pointer-events-none"></div>
-          </div>
-
-          <!-- Rodapé Técnico com Credencial -->
-          <div class="bg-surface-container-lowest/95 px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/40">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-tertiary text-[16px]">verified</span>
-              <span class="font-label-caps text-[11px] text-on-surface font-medium">Eng. de Confiabilidade · Instrutor SENAI</span>
-            </div>
-            <span class="font-label-caps text-[10px] text-primary font-semibold">ABM WEEK 2025</span>
-          </div>
+      <!-- Coluna Direita (~42%): Mascote Exclusivo Portal dos Dados (apoiado na base) -->
+      <div class="lg:col-span-5 flex items-end justify-center self-end">
+        <div class="relative w-full max-w-[440px] mx-auto leading-none">
+          <img
+            src="assets/img/mascote-portal-dados.jpg"
+            alt="Mascote do Portal dos Dados: engenheiro industrial com capacete de segurança, chave inglesa e cubo luminoso de dados"
+            width="1024"
+            height="1024"
+            class="w-full h-auto block hero-artwork-blend mix-blend-lighten select-none"
+          />
         </div>
       </div>
     </div>
   </div>
 </section>
 <!-- ========================================================================= -->
-<!-- 3. FAIXA DE TELEMETRIA & MÉTRICAS DE CARREIRA                             -->
+<!-- 3. PROVA SOCIAL (BLOCO CLARO — EXPERIÊNCIA INSTITUCIONAL + DEPOIMENTOS)   -->
 <!-- ========================================================================= -->
-<section aria-label="Indicadores de Experiência" class="py-10 bg-surface-container-lowest/70 border-b border-outline-variant/30">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-      <div class="p-4 rounded-lg bg-surface-container/70 border border-outline-variant/40 flex flex-col justify-between">
-        <span class="font-label-caps text-[10px] text-outline uppercase tracking-wider">01 // INDÚSTRIA</span>
-        <div class="mt-2">
-          <div class="font-metric-display text-2xl md:text-3xl text-on-surface font-bold">15+</div>
-          <div class="font-body-sm text-xs text-primary font-semibold mt-0.5">Anos na Indústria</div>
-          <p class="text-[11px] text-on-surface-variant mt-1">Chão de fábrica, manutenção e dados</p>
-        </div>
-      </div>
+<section aria-label="Prova Social e Experiência Institucional" class="surface-ice py-12 md:py-16 border-b border-slate-200" id="prova-social">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8">
+    <p class="text-xs font-label-caps uppercase tracking-widest text-slate-500 text-center mb-8">
+      Experiência e projetos aplicados em
+    </p>
 
-      <div class="p-4 rounded-lg bg-surface-container/70 border border-outline-variant/40 flex flex-col justify-between">
-        <span class="font-label-caps text-[10px] text-outline uppercase tracking-wider">02 // SIDERURGIA</span>
-        <div class="mt-2">
-          <div class="font-metric-display text-2xl md:text-3xl text-secondary font-bold">10</div>
-          <div class="font-body-sm text-xs text-secondary font-semibold mt-0.5">Anos em Siderurgia</div>
-          <p class="text-[11px] text-on-surface-variant mt-1">CSP &amp; ArcelorMittal Pecém</p>
-        </div>
+    <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 sm:gap-x-14 text-slate-500">
+      <div class="flex flex-col items-center text-center group">
+        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-700 group-hover:text-slate-950 transition-colors">ArcelorMittal</span>
+        <span class="font-label-caps text-[10px] text-slate-400 uppercase">Siderurgia · Pecém</span>
       </div>
+      <div class="flex flex-col items-center text-center group">
+        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-700 group-hover:text-slate-950 transition-colors">CSP</span>
+        <span class="font-label-caps text-[10px] text-slate-400 uppercase">Siderúrgica do Pecém</span>
+      </div>
+      <div class="flex flex-col items-center text-center group">
+        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-700 group-hover:text-slate-950 transition-colors">Avine</span>
+        <span class="font-label-caps text-[10px] text-slate-400 uppercase">Consultoria em Dados</span>
+      </div>
+      <div class="flex flex-col items-center text-center group">
+        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-700 group-hover:text-slate-950 transition-colors">SENAI</span>
+        <span class="font-label-caps text-[10px] text-slate-400 uppercase">Docência Técnica</span>
+      </div>
+      <div class="flex flex-col items-center text-center group">
+        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-700 group-hover:text-slate-950 transition-colors">ABM Week</span>
+        <span class="font-label-caps text-[10px] text-slate-400 uppercase">Publicação 2025</span>
+      </div>
+    </div>
 
-      <div class="p-4 rounded-lg bg-surface-container/70 border border-outline-variant/40 flex flex-col justify-between">
-        <span class="font-label-caps text-[10px] text-outline uppercase tracking-wider">03 // ANALYTICS</span>
-        <div class="mt-2">
-          <div class="font-metric-display text-2xl md:text-3xl text-primary font-bold">5+</div>
-          <div class="font-body-sm text-xs text-primary font-semibold mt-0.5">Anos com Power BI</div>
-          <p class="text-[11px] text-on-surface-variant mt-1">DAX, modelagem dimensional e KPIs</p>
-        </div>
+    <!-- Depoimentos (exibido automaticamente quando PORTFOLIO.pt.testimonials tiver itens) -->
+    <div class="hidden mt-14 pt-12 border-t border-slate-200" id="testimonialsSection">
+      <div class="max-w-xl mb-8">
+        <p class="font-label-caps text-xs uppercase tracking-widest text-[#0891b2] font-semibold mb-1">Depoimentos</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight">O que dizem gestores e parceiros</h2>
       </div>
-
-      <div class="p-4 rounded-lg bg-surface-container/70 border border-outline-variant/40 flex flex-col justify-between">
-        <span class="font-label-caps text-[10px] text-outline uppercase tracking-wider">04 // AUTOMAÇÃO</span>
-        <div class="mt-2">
-          <div class="font-metric-display text-2xl md:text-3xl text-tertiary font-bold">10+</div>
-          <div class="font-body-sm text-xs text-tertiary font-semibold mt-0.5">Automações</div>
-          <p class="text-[11px] text-on-surface-variant mt-1">Python, SQL e Power Platform</p>
-        </div>
-      </div>
-
-      <div class="p-4 rounded-lg bg-surface-container/70 border border-outline-variant/40 col-span-2 sm:col-span-2 lg:col-span-1 flex flex-col justify-between">
-        <span class="font-label-caps text-[10px] text-outline uppercase tracking-wider">05 // IMPACTO</span>
-        <div class="mt-2">
-          <div class="font-metric-display text-2xl md:text-3xl text-on-surface font-bold">5+</div>
-          <div class="font-body-sm text-xs text-primary font-semibold mt-0.5">Projetos Estratégicos</div>
-          <p class="text-[11px] text-on-surface-variant mt-1">Ganhos auditados de confiabilidade</p>
-        </div>
-      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="testimonialsGrid"></div>
     </div>
   </div>
 </section>
 <!-- ========================================================================= -->
-<!-- 4. PILARES DE ATUAÇÃO (4 FRENTES DE CONSULTORIA & SOLUÇÕES B2B)           -->
+<!-- 4. SOLUÇÕES / PILARES DE ATUAÇÃO (BLOCO CLARO — BENTO GRID ASSIMÉTRICO)   -->
 <!-- ========================================================================= -->
-<section class="py-16 md:py-24 border-b border-outline-variant/30 relative" id="solucoes">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <!-- Cabeçalho da Seção -->
-    <div class="max-w-2xl mb-12">
-      <p class="eyebrow font-label-caps mb-2">SOLUÇÕES B2B // PILARES DE ATUAÇÃO</p>
-      <h2 class="font-headline-lg text-2xl sm:text-3xl md:text-4xl text-on-surface font-bold tracking-tight">
-        Como ajudo sua operação a ganhar previsibilidade
-      </h2>
-      <p class="font-body-md text-on-surface-variant mt-3 text-sm md:text-base leading-relaxed">
-        Projetos sob medida para manutenção, operações e gestão industrial — da extração dos dados no ERP/chão de fábrica até painéis executivos e aplicativos de campo.
-      </p>
+<section class="surface-ice py-16 md:py-24" id="solucoes">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8">
+    <!-- Cabeçalho com CTA secundário chanfrado à direita -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div class="max-w-2xl">
+        <p class="font-label-caps text-xs uppercase tracking-widest text-[#0891b2] font-semibold mb-2">
+          Nossas Soluções
+        </p>
+        <h2 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-slate-950 tracking-tight leading-tight">
+          Engenharia de dados aplicada à rotina industrial
+        </h2>
+        <p class="text-base text-slate-600 mt-3 leading-relaxed">
+          Quatro frentes complementares para sair de planilhas paralelas e transformar dados de manutenção e operação em decisões auditáveis.
+        </p>
+      </div>
+
+      <a class="inline-flex items-center gap-2 px-5 py-3 cut-sm border border-slate-900 text-slate-950 text-sm font-bold hover:bg-slate-950 hover:text-white transition-colors shrink-0 w-fit" href="#contato">
+        <span>Solicitar diagnóstico</span>
+        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+      </a>
     </div>
 
-    <!-- Grade de 4 Pilares -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-      <!-- Pilar 01 -->
-      <article class="card-studio pillar-card pillar-cyan p-6 flex flex-col justify-between">
+    <!-- Bento Grid Assimétrico (12 colunas, 2 linhas) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Pilar 01 (Destaque Sólido Escuro) -->
+      <article class="lg:col-span-7 cut-lg bg-[#0b111e] text-white p-8 sm:p-10 flex flex-col justify-between min-h-[280px]">
         <div>
-          <div class="flex items-center justify-between mb-5">
-            <span class="font-label-caps text-xs text-primary tracking-wider font-semibold">01 // BI &amp; ANALYTICS</span>
-            <div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary">
-              <span class="material-symbols-outlined text-[20px]">monitoring</span>
-            </div>
+          <div class="flex items-center justify-between gap-4 mb-6">
+            <span class="cut-sm bg-[#22d3ee] text-[#08101c] px-3 py-1 font-label-caps text-[10px] font-bold uppercase tracking-wider">
+              01 // BI &amp; ANALYTICS INDUSTRIAL
+            </span>
+            <span class="material-symbols-outlined text-[#22d3ee] text-[28px]">monitoring</span>
           </div>
-          <h3 class="font-headline-sm text-lg text-on-surface font-bold mb-2">
+          <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
             BI &amp; Analytics Industrial
           </h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed">
-            Dashboards executivos e operacionais em Power BI para custos de manutenção, backlog, eficiência e performance de ativos com governança de dados.
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+            Dashboards executivos e operacionais em Power BI para custos de manutenção, backlog, disponibilidade e performance de ativos — com modelagem dimensional limpa e governança de indicadores.
           </p>
         </div>
-        <div class="mt-5 pt-3 border-t border-outline-variant/30 font-label-caps text-[10px] text-outline uppercase tracking-wider">
-          Power BI · DAX · Star Schema
+        <div class="mt-8 pt-4 border-t border-slate-800 flex flex-wrap gap-2 font-label-caps text-[11px] text-slate-300">
+          <span class="px-2.5 py-1 bg-slate-900 text-[#22d3ee]">Power BI</span>
+          <span class="px-2.5 py-1 bg-slate-900">DAX Avançado</span>
+          <span class="px-2.5 py-1 bg-slate-900">Star Schema</span>
+          <span class="px-2.5 py-1 bg-slate-900">Governança de KPIs</span>
         </div>
       </article>
 
-      <!-- Pilar 02 -->
-      <article class="card-studio pillar-card pillar-mint p-6 flex flex-col justify-between">
+      <!-- Pilar 02 (Card Branco Puro Chanfrado) -->
+      <article class="lg:col-span-5 cut bg-white p-8 flex flex-col justify-between min-h-[280px]">
         <div>
-          <div class="flex items-center justify-between mb-5">
-            <span class="font-label-caps text-xs text-tertiary tracking-wider font-semibold">02 // ENGENHARIA &amp; ETL</span>
-            <div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-tertiary">
-              <span class="material-symbols-outlined text-[20px]">database</span>
-            </div>
+          <div class="flex items-center justify-between gap-4 mb-5">
+            <span class="font-label-caps text-[11px] font-bold uppercase tracking-wider text-[#0891b2]">
+              02 // ENGENHARIA &amp; ETL
+            </span>
+            <span class="material-symbols-outlined text-slate-700 text-[24px]">database</span>
           </div>
-          <h3 class="font-headline-sm text-lg text-on-surface font-bold mb-2">
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-950 tracking-tight mb-3">
             Engenharia de Dados &amp; ETL
           </h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed">
-            Pipelines automatizados em Python, SQL e PostgreSQL/MySQL integrando bases de SAP PM, MES e SGI para eliminar planilhas paralelas e inconsistências.
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Pipelines automatizados em Python, SQL e PostgreSQL/MySQL integrando bases de SAP PM, MES e SGI para eliminar retrabalho manual e inconsistências entre planilhas.
           </p>
         </div>
-        <div class="mt-5 pt-3 border-t border-outline-variant/30 font-label-caps text-[10px] text-outline uppercase tracking-wider">
-          Python · SQL · SAP PM · MES
+        <div class="mt-6 pt-4 border-t border-slate-200 font-label-caps text-[11px] text-slate-500 uppercase tracking-wider">
+          Python · SQL · SAP PM · MES · SGI
         </div>
       </article>
 
-      <!-- Pilar 03 -->
-      <article class="card-studio pillar-card pillar-amber p-6 flex flex-col justify-between">
+      <!-- Pilar 03 (Card Branco Puro Chanfrado) -->
+      <article class="lg:col-span-5 cut bg-white p-8 flex flex-col justify-between min-h-[260px]">
         <div>
-          <div class="flex items-center justify-between mb-5">
-            <span class="font-label-caps text-xs text-secondary tracking-wider font-semibold">03 // CONFIABILIDADE</span>
-            <div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-secondary">
-              <span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
-            </div>
+          <div class="flex items-center justify-between gap-4 mb-5">
+            <span class="font-label-caps text-[11px] font-bold uppercase tracking-wider text-[#d97706]">
+              03 // CONFIABILIDADE
+            </span>
+            <span class="material-symbols-outlined text-slate-700 text-[24px]">precision_manufacturing</span>
           </div>
-          <h3 class="font-headline-sm text-lg text-on-surface font-bold mb-2">
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-950 tracking-tight mb-3">
             Engenharia de Confiabilidade
           </h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed">
-            Estruturação de MTBF, MTTR, disponibilidade, RCM, FMEA e projetos Seis Sigma (DMAIC) para reduzir paradas emergenciais e elevar a vida útil dos equipamentos.
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Estruturação de MTBF, MTTR, disponibilidade, RCM, FMEA e ciclos Seis Sigma (DMAIC) para atacar causa raiz, reduzir paradas emergenciais e elevar a vida útil dos equipamentos.
           </p>
         </div>
-        <div class="mt-5 pt-3 border-t border-outline-variant/30 font-label-caps text-[10px] text-outline uppercase tracking-wider">
-          DMAIC · RCM · FMEA · MTBF/MTTR
+        <div class="mt-6 pt-4 border-t border-slate-200 font-label-caps text-[11px] text-slate-500 uppercase tracking-wider">
+          DMAIC · RCM · FMEA · MTBF / MTTR
         </div>
       </article>
 
-      <!-- Pilar 04 -->
-      <article class="card-studio pillar-card pillar-hybrid p-6 flex flex-col justify-between">
+      <!-- Pilar 04 (Card Branco Puro Chanfrado) -->
+      <article class="lg:col-span-7 cut bg-white p-8 flex flex-col justify-between min-h-[260px]">
         <div>
-          <div class="flex items-center justify-between mb-5">
-            <span class="font-label-caps text-xs text-primary tracking-wider font-semibold">04 // APPS &amp; AUTOMAÇÃO</span>
-            <div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary">
-              <span class="material-symbols-outlined text-[20px]">devices</span>
-            </div>
+          <div class="flex items-center justify-between gap-4 mb-5">
+            <span class="font-label-caps text-[11px] font-bold uppercase tracking-wider text-[#059669]">
+              04 // APPS &amp; AUTOMAÇÃO
+            </span>
+            <span class="material-symbols-outlined text-slate-700 text-[24px]">devices</span>
           </div>
-          <h3 class="font-headline-sm text-lg text-on-surface font-bold mb-2">
-            Aplicações &amp; Automação
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-950 tracking-tight mb-3">
+            Aplicações de Campo &amp; Automação
           </h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed">
-            Apps mobile de campo (Flutter + Supabase, Power Apps) e automações sob medida para substituir formulários em papel, auditar processos e acelerar entregas.
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+            Aplicativos mobile (Flutter + Supabase, Power Apps) e automações sob medida para substituir formulários em papel, capturar evidências em campo, controlar SLA e auditar processos contábeis e operacionais.
           </p>
         </div>
-        <div class="mt-5 pt-3 border-t border-outline-variant/30 font-label-caps text-[10px] text-outline uppercase tracking-wider">
-          Flutter · Supabase · Power Apps
+        <div class="mt-6 pt-4 border-t border-slate-200 font-label-caps text-[11px] text-slate-500 uppercase tracking-wider">
+          Flutter · Dart · Supabase · Power Apps · Automação Python
         </div>
       </article>
     </div>
   </div>
 </section>
 <!-- ========================================================================= -->
-<!-- 5. VITRINE DE PROJETOS & CASES REAIS (RENDERIZAÇÃO DINÂMICA)              -->
+<!-- 5. ESPECIALIDADES (BLOCO ESCURO TEXTURIZADO — ESTILO EDITORIAL DISPLAY)   -->
 <!-- ========================================================================= -->
-<section class="section-rim rim-cyan py-16 md:py-24 border-b border-outline-variant/30 relative" id="projetos">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+<section class="surface-cave py-20 md:py-28" id="especialidades">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8">
+    <!-- Rótulo discreto no topo -->
+    <p class="text-sm sm:text-base text-slate-400 font-medium mb-6">
+      Nossas especialidades
+    </p>
+
+    <!-- Bloco Tipográfico Balanceado por Afinidade -->
+    <div class="space-y-3 sm:space-y-4 leading-[1.15]">
+      <!-- Linha 1: Dados, BI & Bancos -->
+      <div class="flex flex-wrap items-center gap-x-7 sm:gap-x-10 gap-y-3">
+        <span class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-[#22d3ee] tracking-tight">Dados Industriais</span>
+        <span class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white tracking-tight">Power BI</span>
+        <span class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white tracking-tight">Python</span>
+        <span class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white tracking-tight">SQL</span>
+        <span class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white tracking-tight">PostgreSQL</span>
+      </div>
+
+      <!-- Linha 2: ERP, Ecossistema Microsoft & Apps -->
+      <div class="flex flex-wrap items-center gap-x-7 sm:gap-x-10 gap-y-3">
+        <span class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white tracking-tight">SAP PM</span>
+        <span class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white tracking-tight">Power Apps</span>
+        <span class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white tracking-tight">SharePoint</span>
+        <span class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white tracking-tight">Flutter</span>
+        <span class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white tracking-tight">Supabase</span>
+      </div>
+
+      <!-- Linha 3: Engenharia & Automação de Processos -->
+      <div class="flex flex-wrap items-center gap-x-7 sm:gap-x-10 gap-y-3">
+        <span class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white tracking-tight">Mapeamento de Processos</span>
+        <span class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white tracking-tight">Automação de Processos</span>
+      </div>
+
+      <!-- Linha 4: Fechamento em Destaque -->
+      <div class="pt-1">
+        <span class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-[#fbbf24] tracking-tight">Dados com IA</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ========================================================================= -->
+<!-- 6. VITRINE DE PROJETOS & CASES REAIS (BLOCO CLARO — CARDS CHANFRADOS)     -->
+<!-- ========================================================================= -->
+<section class="surface-ice py-16 md:py-24 border-b border-slate-200" id="projetos">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8">
     <!-- Cabeçalho da Seção -->
     <div class="max-w-3xl mb-12">
-      <p class="eyebrow font-label-caps mb-2">CASES REAIS // IMPACTO MENSURÁVEL</p>
-      <h2 class="font-headline-lg text-2xl sm:text-3xl md:text-4xl text-on-surface font-bold tracking-tight leading-tight">
+      <p class="font-label-caps text-xs uppercase tracking-widest text-[#0891b2] font-semibold mb-2">
+        Cases Reais · Impacto Mensurável
+      </p>
+      <h2 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-slate-950 tracking-tight leading-tight">
         Projetos aplicados em indústria, dados e software
       </h2>
-      <p class="font-body-md text-on-surface-variant mt-3 text-sm md:text-base leading-relaxed">
-        Soluções reais em confiabilidade mecânica, BI industrial, automações em Python e aplicativos mobile — sempre conectando problema operacional a ganho mensurável.
+      <p class="text-base text-slate-600 mt-3 leading-relaxed">
+        Soluções reais em confiabilidade mecânica, BI industrial, automações em Python e aplicativos mobile — conectando problema operacional a resultado mensurável.
       </p>
     </div>
 
     <!-- Grid de Cases (populado dinamicamente por assets/js/portfolio-render.js) -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="projectsGrid" aria-live="polite">
       <noscript>
-        <p class="text-sm text-on-surface-variant">
-          Ative o JavaScript para visualizar os estudos de caso interativos ou acesse o
-          <a class="text-primary underline" href="curriculo.html">currículo detalhado</a>.
+        <p class="text-sm text-slate-600">
+          Ative o JavaScript para visualizar os estudos de caso ou acesse o
+          <a class="text-[#0891b2] underline font-semibold" href="curriculo.html">currículo detalhado</a>.
         </p>
       </noscript>
     </div>
   </div>
 </section>
 <!-- ========================================================================= -->
-<!-- 6. ARQUITETURA PONTA A PONTA & SOBRE (AUTORIDADE TÉCNICA)                 -->
+<!-- 7. ARQUITETURA & SOBRE (BLOCO CLARO ALTERNADO — FOTO INTEGRADA)           -->
 <!-- ========================================================================= -->
-<section class="py-16 md:py-24 bg-surface-container-lowest/60 border-b border-outline-variant/30 relative" id="sobre">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <!-- Cabeçalho -->
-    <div class="max-w-2xl mb-12">
-      <p class="eyebrow font-label-caps mb-2">MÉTODO &amp; AUTORIDADE // ARQUITETURA PONTA A PONTA</p>
-      <h2 class="font-headline-lg text-2xl sm:text-3xl md:text-4xl text-on-surface font-bold tracking-tight">
-        Do dado bruto no chão de fábrica à decisão executiva
-      </h2>
-      <p class="font-body-md text-on-surface-variant mt-2.5 text-sm md:text-base leading-relaxed">
-        Minha atuação combina vivência prática em manutenção e siderurgia com arquitetura moderna de dados — garantindo que o indicador final seja confiável, auditável e adotado pela equipe.
-      </p>
-    </div>
-
-    <!-- Fluxo de Arquitetura em 3 Estágios -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-12">
-      <!-- Estágio 1 -->
-      <div class="card-studio p-6 flex flex-col justify-between relative">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="font-label-caps text-xs text-secondary font-semibold tracking-wider">ETAPA 01 // FONTES &amp; TO</span>
-            <span class="material-symbols-outlined text-secondary text-[20px]">factory</span>
-          </div>
-          <h3 class="font-headline-sm text-lg text-on-surface font-bold mb-2">
-            Sistemas Industriais &amp; Campo
-          </h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed">
-            Mapeamento das regras de negócio diretamente nos sistemas transacionais e nas rotinas de inspeção da planta.
-          </p>
-        </div>
-        <div class="mt-5 pt-3 border-t border-outline-variant/30 flex flex-wrap gap-1.5">
-          <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/40 font-label-caps text-[10px] text-secondary">SAP PM</span>
-          <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/40 font-label-caps text-[10px] text-on-surface-variant">MES</span>
-          <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/40 font-label-caps text-[10px] text-on-surface-variant">SGI</span>
-          <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/40 font-label-caps text-[10px] text-on-surface-variant">Inspeções</span>
+<section class="surface-ice-alt py-16 md:py-24 border-b border-slate-200" id="sobre">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8">
+    <!-- Bloco Editorial: Quem Conduz os Projetos (Foto integrada ao fundo claro) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Retrato Editorial -->
+      <div class="lg:col-span-4">
+        <div class="cut-lg bg-white p-2 border border-slate-200 max-w-sm mx-auto lg:max-w-none">
+          <img alt="Foto profissional de Dione Nascimento, fundador do Portal dos Dados" class="w-full h-auto object-cover aspect-[4/4.3] cut" height="600" src="assets/img/EU.jpg" width="600"/>
         </div>
       </div>
 
-      <!-- Estágio 2 -->
-      <div class="card-studio p-6 flex flex-col justify-between relative">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="font-label-caps text-xs text-tertiary font-semibold tracking-wider">ETAPA 02 // ENGENHARIA &amp; ETL</span>
-            <span class="material-symbols-outlined text-tertiary text-[20px]">sync_alt</span>
-          </div>
-          <h3 class="font-headline-sm text-lg text-on-surface font-bold mb-2">
-            Tratamento, Validação &amp; Modelagem
-          </h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed">
-            Saneamento de bases, pipelines automatizados e modelagem dimensional (Star Schema) eliminando planilhas manuais.
-          </p>
-        </div>
-        <div class="mt-5 pt-3 border-t border-outline-variant/30 flex flex-wrap gap-1.5">
-          <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/40 font-label-caps text-[10px] text-tertiary">Python / Pandas</span>
-          <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/40 font-label-caps text-[10px] text-on-surface-variant">SQL / PostgreSQL</span>
-          <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/40 font-label-caps text-[10px] text-on-surface-variant">MySQL</span>
-          <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/40 font-label-caps text-[10px] text-on-surface-variant">Pentaho</span>
-        </div>
-      </div>
-
-      <!-- Estágio 3 -->
-      <div class="card-studio p-6 flex flex-col justify-between relative">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="font-label-caps text-xs text-primary font-semibold tracking-wider">ETAPA 03 // ANALYTICS &amp; APPS</span>
-            <span class="material-symbols-outlined text-primary text-[20px]">insights</span>
-          </div>
-          <h3 class="font-headline-sm text-lg text-on-surface font-bold mb-2">
-            Decisão, Governança &amp; Mobilidade
-          </h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed">
-            Dashboards executivos, indicadores de confiabilidade e aplicativos móveis de campo prontos para escalar com a operação.
-          </p>
-        </div>
-        <div class="mt-5 pt-3 border-t border-outline-variant/30 flex flex-wrap gap-1.5">
-          <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/40 font-label-caps text-[10px] text-primary">Power BI / DAX</span>
-          <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/40 font-label-caps text-[10px] text-on-surface-variant">Flutter + Supabase</span>
-          <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/40 font-label-caps text-[10px] text-on-surface-variant">Power Apps</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bloco Mini-Bio Técnica -->
-    <div class="p-6 md:p-8 rounded-xl bg-surface-container border border-outline-variant/50 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-      <div class="lg:col-span-8 space-y-3">
-        <span class="font-label-caps text-xs text-primary uppercase tracking-wider">QUEM CONDUZ OS PROJETOS</span>
-        <h3 class="font-headline-md text-xl md:text-2xl text-on-surface font-bold">
-          Dione Nascimento — Engenharia de Confiabilidade, Dados &amp; Docência
-        </h3>
-        <p class="text-sm md:text-base text-on-surface-variant leading-relaxed">
-          Com 15 anos de trajetória na indústria (incluindo 10 anos na siderurgia entre CSP e ArcelorMittal Pecém), uno o repertório de chão de fábrica ao desenvolvimento de software e análise de dados. Atuo como Consultor em Dados, Instrutor no SENAI e criador do canal <strong class="text-on-surface font-semibold">Portal dos Dados</strong>.
+      <!-- Bio Técnica -->
+      <div class="lg:col-span-8 space-y-5">
+        <p class="font-label-caps text-xs uppercase tracking-widest text-[#0891b2] font-semibold">
+          Quem Conduz os Projetos
         </p>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <span class="px-2.5 py-1 rounded-md bg-surface-container-lowest border border-outline-variant/40 font-label-caps text-[11px] text-on-surface-variant">Graduado em ADS</span>
-          <span class="px-2.5 py-1 rounded-md bg-surface-container-lowest border border-outline-variant/40 font-label-caps text-[11px] text-on-surface-variant">Eng. de Produção (7º Sem.)</span>
-          <span class="px-2.5 py-1 rounded-md bg-surface-container-lowest border border-outline-variant/40 font-label-caps text-[11px] text-on-surface-variant">Instrutor SENAI</span>
-          <span class="px-2.5 py-1 rounded-md bg-surface-container-lowest border border-outline-variant/40 font-label-caps text-[11px] text-tertiary">Coautor ABM Week 2025</span>
-        </div>
-      </div>
-
-      <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
-        <a class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-high border border-primary/40 text-primary hover:bg-primary-container hover:text-on-primary font-body-sm text-sm font-semibold transition-all w-full sm:w-auto lg:w-full" href="curriculo.html">
-          <span class="material-symbols-outlined text-[18px]">description</span>
-          <span>Ver Currículo Completo</span>
-        </a>
-        <a class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-transparent border border-outline-variant/60 text-on-surface-variant hover:border-primary hover:text-primary font-body-sm text-sm font-medium transition-all w-full sm:w-auto lg:w-full" href="assets/docs/artigo-seis-sigma-sinterizacao-abm-2025.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="material-symbols-outlined text-[18px]">article</span>
-          <span>Ler Artigo ABM Week (PDF)</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ========================================================================= -->
-<!-- 7. PROVA SOCIAL (EXPERIÊNCIA INSTITUCIONAL + DEPOIMENTOS DINÂMICOS)       -->
-<!-- ========================================================================= -->
-<section aria-label="Prova Social e Experiência Institucional" class="py-14 md:py-20 border-b border-outline-variant/30 relative" id="prova-social">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <!-- Faixa de Empresas e Instituições -->
-    <div class="text-center max-w-2xl mx-auto mb-8">
-      <p class="eyebrow font-label-caps mb-2">TRAJETÓRIA VERIFICADA</p>
-      <h2 class="font-headline-md text-xl sm:text-2xl text-on-surface font-bold tracking-tight">
-        Experiência e projetos aplicados em
-      </h2>
-    </div>
-
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-      <div class="institution-pill px-4 py-4 flex flex-col items-center justify-center text-center">
-        <span class="font-headline-sm text-sm sm:text-base font-bold text-on-surface tracking-tight">ArcelorMittal</span>
-        <span class="font-label-caps text-[10px] text-outline mt-0.5 uppercase">Siderurgia · Pecém</span>
-      </div>
-      <div class="institution-pill px-4 py-4 flex flex-col items-center justify-center text-center">
-        <span class="font-headline-sm text-sm sm:text-base font-bold text-on-surface tracking-tight">CSP</span>
-        <span class="font-label-caps text-[10px] text-outline mt-0.5 uppercase">Companhia Siderúrgica</span>
-      </div>
-      <div class="institution-pill px-4 py-4 flex flex-col items-center justify-center text-center">
-        <span class="font-headline-sm text-sm sm:text-base font-bold text-on-surface tracking-tight">Avine</span>
-        <span class="font-label-caps text-[10px] text-outline mt-0.5 uppercase">Consultoria em Dados</span>
-      </div>
-      <div class="institution-pill px-4 py-4 flex flex-col items-center justify-center text-center">
-        <span class="font-headline-sm text-sm sm:text-base font-bold text-on-surface tracking-tight">SENAI</span>
-        <span class="font-label-caps text-[10px] text-outline mt-0.5 uppercase">Docência &amp; Indústria</span>
-      </div>
-      <div class="institution-pill px-4 py-4 col-span-2 sm:col-span-1 flex flex-col items-center justify-center text-center">
-        <span class="font-headline-sm text-sm sm:text-base font-bold text-on-surface tracking-tight">ABM Week</span>
-        <span class="font-label-caps text-[10px] text-outline mt-0.5 uppercase">Publicação Técnica</span>
-      </div>
-    </div>
-
-    <!-- Depoimentos (exibido automaticamente quando PORTFOLIO.pt.testimonials tiver itens) -->
-    <div class="hidden mt-12 pt-10 border-t border-outline-variant/30" id="testimonialsSection">
-      <div class="text-center max-w-xl mx-auto mb-8">
-        <p class="eyebrow font-label-caps mb-1">DEPOIMENTOS</p>
-        <h3 class="font-headline-md text-xl text-on-surface font-bold">O que dizem gestores e parceiros</h3>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="testimonialsGrid"></div>
-    </div>
-  </div>
-</section>
-<!-- ========================================================================= -->
-<!-- 8. VÍDEOS & AULAS PRÁTICAS (Carrossel Interativo do Canal YouTube)        -->
-<!-- ========================================================================= -->
-<section class="section-rim rim-amber py-16 md:py-24 bg-surface-container-lowest/60 border-b border-outline-variant/30 relative" id="youtube">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <!-- Header Integrado da Seção: Canal & Aulas Práticas (UI/UX Unificado) -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
-      <div class="max-w-3xl">
-        <p class="eyebrow flex items-center gap-2 mb-2 text-red-400">
-          <span class="material-symbols-outlined text-[16px] text-red-500">smart_display</span>
-          DISSEMINAÇÃO DE CONHECIMENTO // CANAL PORTAL DOS DADOS
-        </p>
-        <h2 class="font-headline-lg text-2xl md:text-3xl text-on-surface font-bold tracking-tight">
-          YouTube & Aulas Práticas
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-950 tracking-tight leading-tight">
+          Dione Nascimento — Dados Industriais, Confiabilidade &amp; Docência
         </h2>
-        <p class="font-body-md text-sm md:text-base text-on-surface-variant mt-1 leading-relaxed">
-          Canal no YouTube dedicado à análise de dados industriais, Power BI, Python, SQL e gestão da manutenção, conectando teoria à prática de fábrica por meio de aulas aplicadas de desenvolvimento de soluções.
+        <p class="text-base text-slate-700 leading-relaxed max-w-3xl">
+          Com 15 anos de atuação na indústria (incluindo 10 anos na siderurgia entre CSP e ArcelorMittal Pecém), uno a vivência real do chão de fábrica à engenharia de dados e desenvolvimento de software. Hoje atuo como Consultor em Dados, Instrutor no SENAI e criador do canal <strong class="text-slate-950 font-semibold">Portal dos Dados</strong>.
         </p>
 
-        <!-- Tópicos do Canal & Badges -->
-        <div class="flex flex-wrap items-center gap-2 mt-4">
-          <span class="font-label-caps text-[10px] px-3 py-1 rounded-full bg-surface-container laser-border text-on-surface-variant font-medium">POWER BI INDUSTRIAL</span>
-          <span class="font-label-caps text-[10px] px-3 py-1 rounded-full bg-surface-container laser-border text-on-surface-variant font-medium">POWER APPS EM CAMPO</span>
-          <span class="font-label-caps text-[10px] px-3 py-1 rounded-full bg-surface-container laser-border text-on-surface-variant font-medium">CONFIABILIDADE & MANUTENÇÃO</span>
-          <span class="font-label-caps text-[10px] px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 font-bold">@Portal_dos_Dados</span>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="px-3 py-1 bg-white border border-slate-200 font-label-caps text-[11px] text-slate-700 font-medium">Graduado em ADS</span>
+          <span class="px-3 py-1 bg-white border border-slate-200 font-label-caps text-[11px] text-slate-700 font-medium">Eng. de Produção (7º Sem.)</span>
+          <span class="px-3 py-1 bg-white border border-slate-200 font-label-caps text-[11px] text-slate-700 font-medium">Instrutor SENAI</span>
+          <span class="px-3 py-1 bg-[#0b111e] text-[#22d3ee] font-label-caps text-[11px] font-bold">Coautor ABM Week 2025</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-3">
+          <a class="inline-flex items-center gap-2 px-6 py-3 cut-sm bg-[#0b111e] text-white text-sm font-bold hover:bg-slate-800 transition-colors" href="curriculo.html">
+            <span class="material-symbols-outlined text-[18px]">description</span>
+            <span>Ver Currículo Completo</span>
+          </a>
+          <a class="inline-flex items-center gap-2 px-5 py-3 cut-sm border border-slate-900 text-slate-950 text-sm font-bold hover:bg-slate-950 hover:text-white transition-colors" href="assets/docs/artigo-seis-sigma-sinterizacao-abm-2025.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="material-symbols-outlined text-[18px]">article</span>
+            <span>Ler Artigo ABM Week (PDF)</span>
+          </a>
         </div>
       </div>
+    </div>
 
-      <!-- Controles do Carrossel & CTA Unificado -->
-      <div class="flex flex-col sm:flex-row sm:items-center gap-3 lg:self-end">
-        <a class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-high laser-border hover:border-red-500/60 hover:text-red-400 text-on-surface font-code-md text-xs transition-all group" href="https://www.youtube.com/@Portal_dos_Dados" target="_blank" rel="noopener noreferrer">
-          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-          <span>Acessar Canal no YouTube</span>
-          <span class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 transition-transform">open_in_new</span>
+    <!-- Fluxo Ponta a Ponta (3 Blocos Editoriais com Borda Superior Escura) -->
+    <div class="mt-16 pt-12 border-t border-slate-300/70">
+      <p class="font-label-caps text-xs uppercase tracking-widest text-slate-500 font-semibold mb-6">
+        Método de Trabalho · Arquitetura Ponta a Ponta
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="border-t-2 border-slate-950 pt-5">
+          <span class="font-label-caps text-xs font-bold text-[#d97706]">01 · FONTES &amp; TO</span>
+          <h3 class="text-lg font-bold text-slate-950 mt-2">Sistemas Industriais &amp; Campo</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Mapeamento das regras de negócio direto em SAP PM, MES, SGI e nas rotinas reais de inspeção e manutenção.
+          </p>
+        </div>
+
+        <div class="border-t-2 border-slate-950 pt-5">
+          <span class="font-label-caps text-xs font-bold text-[#059669]">02 · ENGENHARIA &amp; ETL</span>
+          <h3 class="text-lg font-bold text-slate-950 mt-2">Saneamento &amp; Modelagem</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Pipelines em Python e SQL (PostgreSQL/MySQL) com modelagem Star Schema, eliminando planilhas paralelas.
+          </p>
+        </div>
+
+        <div class="border-t-2 border-slate-950 pt-5">
+          <span class="font-label-caps text-xs font-bold text-[#0891b2]">03 · ANALYTICS &amp; APPS</span>
+          <h3 class="text-lg font-bold text-slate-950 mt-2">Decisão &amp; Mobilidade</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Dashboards executivos em Power BI e aplicativos móveis em Flutter/Supabase para operação em tempo real.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ========================================================================= -->
+<!-- 8. YOUTUBE & AULAS PRÁTICAS (BLOCO CLARO — EDITORIAL CHANFRADO)           -->
+<!-- ========================================================================= -->
+<section class="surface-ice py-16 md:py-24" id="youtube">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8">
+    <!-- Header da Seção -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+      <div class="max-w-2xl">
+        <p class="font-label-caps text-xs uppercase tracking-widest text-red-600 font-bold mb-2">
+          Canal Portal dos Dados · YouTube
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-950 tracking-tight leading-tight">
+          Aulas práticas de dados e automação industrial
+        </h2>
+        <p class="text-base text-slate-600 mt-3 leading-relaxed">
+          Conteúdo técnico aplicado em Power BI, Python, SQL, Power Apps e gestão da manutenção — conectando teoria ao dia a dia de fábrica.
+        </p>
+      </div>
+
+      <!-- Controles & CTA do Canal -->
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a class="inline-flex items-center gap-2 px-5 py-2.5 cut-sm border border-slate-900 text-slate-950 hover:bg-slate-950 hover:text-white text-xs sm:text-sm font-bold transition-colors" href="https://www.youtube.com/@Portal_dos_Dados" target="_blank" rel="noopener noreferrer">
+          <span>Acessar canal</span>
+          <span class="material-symbols-outlined text-[16px]">open_in_new</span>
         </a>
 
-        <div class="flex items-center gap-2">
-          <span class="font-label-caps text-xs text-outline px-3 py-2 rounded-lg bg-surface-container laser-border whitespace-nowrap" id="videoCounter">
+        <div class="flex items-center gap-1.5">
+          <span class="font-label-caps text-[11px] text-slate-500 px-3 py-2 bg-white border border-slate-200 whitespace-nowrap" id="videoCounter">
             VÍDEO 01 / 02
           </span>
-          <button aria-label="Vídeo anterior" class="w-10 h-10 rounded-lg bg-surface-container laser-border flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary disabled:opacity-30 disabled:cursor-not-allowed transition-all active:scale-95" id="videoPrevBtn">
-            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          <button type="button" aria-label="Vídeo anterior" class="w-10 h-10 cut-sm bg-[#0b111e] text-white flex items-center justify-center hover:bg-slate-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors" id="videoPrevBtn">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
           </button>
-          <button aria-label="Próximo vídeo" class="w-10 h-10 rounded-lg bg-surface-container laser-border flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary disabled:opacity-30 disabled:cursor-not-allowed transition-all active:scale-95" id="videoNextBtn">
-            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+          <button type="button" aria-label="Próximo vídeo" class="w-10 h-10 cut-sm bg-[#0b111e] text-white flex items-center justify-center hover:bg-slate-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors" id="videoNextBtn">
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Pista do Carrossel (Scroll Snap Horizontal) -->
-    <div class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 no-scrollbar" id="videoCarouselTrack">
-
-      <!-- CARD VÍDEO 1: Power BI do Zero (Manutenção de Frota) -->
-      <div class="min-w-[300px] sm:min-w-[440px] lg:w-[calc(50%-12px)] lg:min-w-[calc(50%-12px)] lg:max-w-none max-w-[560px] flex-shrink-0 snap-start card-studio overflow-hidden flex flex-col justify-between video-card">
+    <!-- Pista do Carrossel -->
+    <div class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 no-scrollbar" id="videoCarouselTrack">
+      <!-- CARD VÍDEO 1 -->
+      <article class="min-w-[300px] sm:min-w-[440px] lg:w-[calc(50%-12px)] lg:min-w-[calc(50%-12px)] max-w-[580px] lg:max-w-none flex-shrink-0 snap-start cut bg-white border-t-4 border-[#0b111e] overflow-hidden flex flex-col justify-between video-card">
         <div class="flex-1 flex flex-col">
-          <!-- Barra Superior do Card -->
-          <div class="bg-surface-container-high px-5 py-3 flex items-center justify-between border-b border-outline-variant/30">
-            <div class="flex items-center gap-2 font-label-caps text-[11px] text-primary">
-              <span class="material-symbols-outlined text-[16px]">play_circle</span>
-              <span>REF // VID-001-PBI-FROTA</span>
-            </div>
-            <span class="font-label-caps text-[10px] px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-primary border border-primary/30">
-              POWER BI • AULA 01
-            </span>
-          </div>
-
-          <!-- Player / Fachada de Vídeo (Click to Play) -->
-          <div class="relative aspect-video bg-black overflow-hidden group/thumb cursor-pointer video-facade" data-video-id="5IF6ByNH_hQ" data-video-title="Power BI do Zero - Aula 01 - Dashboard Manutenção de Frota" tabindex="0" role="button" aria-label="Reproduzir vídeo Power BI do Zero Aula 01">
+          <div class="relative aspect-video bg-slate-950 overflow-hidden group/thumb cursor-pointer video-facade" data-video-id="5IF6ByNH_hQ" data-video-title="Power BI do Zero - Aula 01 - Dashboard Manutenção de Frota" tabindex="0" role="button" aria-label="Reproduzir vídeo Power BI do Zero Aula 01">
             <img alt="Thumbnail Power BI do Zero Aula 01 - Dashboard Manutenção de Frota" class="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-500" decoding="async" loading="lazy" src="assets/img/videos/power-bi-do-zero-aula-1.png" onerror="this.src='https://img.youtube.com/vi/5IF6ByNH_hQ/hqdefault.jpg'" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
-
-            <!-- Botão Play Central Estilizado -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
             <div class="absolute inset-0 flex items-center justify-center">
-              <div class="w-16 h-16 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-2xl group-hover/thumb:scale-110 group-hover/thumb:bg-red-600 transition-all duration-300">
-                <span class="material-symbols-outlined text-[36px] ml-1">play_arrow</span>
+              <div class="w-14 h-14 cut-sm bg-red-600 text-white flex items-center justify-center group-hover/thumb:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-[32px] ml-0.5">play_arrow</span>
               </div>
             </div>
-
-            <!-- Tag Flutuante de Dica -->
-            <div class="absolute bottom-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 backdrop-blur text-white text-[11px] font-label-caps">
-              <span class="material-symbols-outlined text-[14px] text-primary">touch_app</span>
-              <span>Clique para reproduzir</span>
+            <div class="absolute bottom-3 left-3 cut-sm bg-[#0b111e]/90 text-[#22d3ee] px-2.5 py-1 text-[10px] font-label-caps font-bold uppercase">
+              POWER BI · AULA 01
             </div>
           </div>
 
-          <!-- Conteúdo do Card -->
-          <div class="p-6 flex-1 flex flex-col gap-4">
-            <h3 class="text-xl md:text-2xl text-on-surface font-bold">
+          <div class="p-6 flex-1 flex flex-col gap-3">
+            <h3 class="text-xl font-bold text-slate-950 leading-snug">
               Power BI do Zero: Dashboard de Manutenção de Frota
             </h3>
-            <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">
-              Construção passo a passo de um dashboard gerencial de manutenção de frotas e ordens de serviço no Power BI, calculando taxa de manutenção preventiva (28.19%), volume de OS por mês e análise detalhada por árvore de decomposição.
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Construção passo a passo de um dashboard gerencial de manutenção de frotas e ordens de serviço no Power BI, calculando taxa de preventiva (28.19%), volume de OS por mês e árvore de decomposição.
             </p>
-
-            <!-- Tópicos Abordados -->
-            <div class="mt-auto flex flex-wrap gap-1.5 pt-1">
-              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-code-md text-[11px] border border-outline-variant/30">Modelagem Relacional</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-code-md text-[11px] border border-outline-variant/30">Taxa Preventivas (28.19%)</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-code-md text-[11px] border border-outline-variant/30">Árvore de Decomposição</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-code-md text-[11px] border border-outline-variant/30">Power BI Service</span>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-2">
+              <span class="px-2 py-0.5 bg-slate-100 text-slate-700 font-label-caps text-[10px]">Modelagem Relacional</span>
+              <span class="px-2 py-0.5 bg-slate-100 text-slate-700 font-label-caps text-[10px]">KPI Preventivas</span>
+              <span class="px-2 py-0.5 bg-slate-100 text-slate-700 font-label-caps text-[10px]">Power BI Service</span>
             </div>
           </div>
         </div>
 
-        <!-- Rodapé do Card -->
-        <div class="bg-surface-container-low px-6 py-3 border-t border-outline-variant/30 flex items-center justify-between">
-          <span class="font-label-caps text-[10px] text-outline">AULA PRÁTICA // PLAYLIST OFICIAL</span>
-          <a class="inline-flex items-center gap-1 font-code-md text-sm text-primary hover:underline" href="https://www.youtube.com/watch?v=5IF6ByNH_hQ&list=PLdDl00ELa1blnoiUxODvPpyfP0cHirX0L" target="_blank" rel="noopener noreferrer">
+        <div class="px-6 py-4 border-t border-slate-200 flex items-center justify-between bg-slate-50">
+          <span class="font-label-caps text-[10px] text-slate-500 uppercase">Playlist Oficial</span>
+          <a class="inline-flex items-center gap-1 text-xs font-bold text-slate-950 hover:text-[#0891b2] transition-colors" href="https://www.youtube.com/watch?v=5IF6ByNH_hQ&list=PLdDl00ELa1blnoiUxODvPpyfP0cHirX0L" target="_blank" rel="noopener noreferrer">
             <span>Abrir no YouTube</span>
-            <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+            <span class="material-symbols-outlined text-[15px]">open_in_new</span>
           </a>
         </div>
-      </div>
+      </article>
 
-      <!-- CARD VÍDEO 2: Power Apps (App Gestão de Estoque) -->
-      <div class="min-w-[300px] sm:min-w-[440px] lg:w-[calc(50%-12px)] lg:min-w-[calc(50%-12px)] lg:max-w-none max-w-[560px] flex-shrink-0 snap-start card-studio overflow-hidden flex flex-col justify-between video-card">
+      <!-- CARD VÍDEO 2 -->
+      <article class="min-w-[300px] sm:min-w-[440px] lg:w-[calc(50%-12px)] lg:min-w-[calc(50%-12px)] max-w-[580px] lg:max-w-none flex-shrink-0 snap-start cut bg-white border-t-4 border-[#0b111e] overflow-hidden flex flex-col justify-between video-card">
         <div class="flex-1 flex flex-col">
-          <!-- Barra Superior do Card -->
-          <div class="bg-surface-container-high px-5 py-3 flex items-center justify-between border-b border-outline-variant/30">
-            <div class="flex items-center gap-2 font-label-caps text-[11px] text-secondary">
-              <span class="material-symbols-outlined text-[16px]">play_circle</span>
-              <span>REF // VID-002-POWERAPPS-ESTOQUE</span>
-            </div>
-            <span class="font-label-caps text-[10px] px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-secondary border border-secondary/30">
-              POWER APPS • AULA 01
-            </span>
-          </div>
-
-          <!-- Player / Fachada de Vídeo (Click to Play) -->
-          <div class="relative aspect-video bg-black overflow-hidden group/thumb cursor-pointer video-facade" data-video-id="HExTWVTRovg" data-video-title="Power Apps - Aula 01 - App Gestão de Estoque" tabindex="0" role="button" aria-label="Reproduzir vídeo Power Apps Aula 01">
+          <div class="relative aspect-video bg-slate-950 overflow-hidden group/thumb cursor-pointer video-facade" data-video-id="HExTWVTRovg" data-video-title="Power Apps - Aula 01 - App Gestão de Estoque" tabindex="0" role="button" aria-label="Reproduzir vídeo Power Apps Aula 01">
             <img alt="Thumbnail Power Apps Aula 01 - App Gestão de Estoque" class="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-500" decoding="async" loading="lazy" src="https://img.youtube.com/vi/HExTWVTRovg/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/HExTWVTRovg/hqdefault.jpg'" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
-
-            <!-- Botão Play Central Estilizado -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
             <div class="absolute inset-0 flex items-center justify-center">
-              <div class="w-16 h-16 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-2xl group-hover/thumb:scale-110 group-hover/thumb:bg-red-600 transition-all duration-300">
-                <span class="material-symbols-outlined text-[36px] ml-1">play_arrow</span>
+              <div class="w-14 h-14 cut-sm bg-red-600 text-white flex items-center justify-center group-hover/thumb:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-[32px] ml-0.5">play_arrow</span>
               </div>
             </div>
-
-            <!-- Tag Flutuante de Dica -->
-            <div class="absolute bottom-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 backdrop-blur text-white text-[11px] font-label-caps">
-              <span class="material-symbols-outlined text-[14px] text-secondary">touch_app</span>
-              <span>Clique para reproduzir</span>
+            <div class="absolute bottom-3 left-3 cut-sm bg-[#0b111e]/90 text-[#fbbf24] px-2.5 py-1 text-[10px] font-label-caps font-bold uppercase">
+              POWER APPS · AULA 01
             </div>
           </div>
 
-          <!-- Conteúdo do Card -->
-          <div class="p-6 flex-1 flex flex-col gap-4">
-            <h3 class="text-xl md:text-2xl text-on-surface font-bold">
+          <div class="p-6 flex-1 flex flex-col gap-3">
+            <h3 class="text-xl font-bold text-slate-950 leading-snug">
               Power Apps: App de Gestão e Controle de Estoque
             </h3>
-            <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">
-              Desenvolvimento prático de um aplicativo corporativo em Power Apps para controle de estoque em tempo real, abrangendo criação de telas interativas, validações, cadastros e movimentações operacionais no chão de fábrica.
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Desenvolvimento prático de um aplicativo corporativo em Power Apps para controle de estoque em tempo real, abrangendo telas interativas, cadastros e movimentações operacionais no chão de fábrica.
             </p>
-
-            <!-- Tópicos Abordados -->
-            <div class="mt-auto flex flex-wrap gap-1.5 pt-1">
-              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-code-md text-[11px] border border-outline-variant/30">Telas & Navegação</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-code-md text-[11px] border border-outline-variant/30">Formulários Dinâmicos</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-code-md text-[11px] border border-outline-variant/30">Entradas & Saídas</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-code-md text-[11px] border border-outline-variant/30">Chão de Fábrica</span>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-2">
+              <span class="px-2 py-0.5 bg-slate-100 text-slate-700 font-label-caps text-[10px]">Telas &amp; Navegação</span>
+              <span class="px-2 py-0.5 bg-slate-100 text-slate-700 font-label-caps text-[10px]">Formulários</span>
+              <span class="px-2 py-0.5 bg-slate-100 text-slate-700 font-label-caps text-[10px]">Chão de Fábrica</span>
             </div>
           </div>
         </div>
 
-        <!-- Rodapé do Card -->
-        <div class="bg-surface-container-low px-6 py-3 border-t border-outline-variant/30 flex items-center justify-between">
-          <span class="font-label-caps text-[10px] text-outline">AULA PRÁTICA // YOUTUBE</span>
-          <a class="inline-flex items-center gap-1 font-code-md text-sm text-secondary hover:underline" href="https://www.youtube.com/watch?v=HExTWVTRovg&t=7s" target="_blank" rel="noopener noreferrer">
+        <div class="px-6 py-4 border-t border-slate-200 flex items-center justify-between bg-slate-50">
+          <span class="font-label-caps text-[10px] text-slate-500 uppercase">Aula Prática</span>
+          <a class="inline-flex items-center gap-1 text-xs font-bold text-slate-950 hover:text-[#0891b2] transition-colors" href="https://www.youtube.com/watch?v=HExTWVTRovg&t=7s" target="_blank" rel="noopener noreferrer">
             <span>Abrir no YouTube</span>
-            <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+            <span class="material-symbols-outlined text-[15px]">open_in_new</span>
           </a>
         </div>
-      </div>
-
+      </article>
     </div>
   </div>
 </section>
 <!-- ========================================================================= -->
-<!-- 9. CTA FINAL DE CONVERSÃO & CONTATO INTERATIVO (E-MAIL + LINKEDIN)        -->
+<!-- 9. CTA FINAL & CONTATO INTERATIVO (BLOCO ESCURO DE CONVERSÃO)             -->
 <!-- ========================================================================= -->
-<section class="section-rim rim-industrial py-16 md:py-24 relative" id="contato">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <!-- Banner CTA Destacado -->
-    <div class="p-6 sm:p-10 rounded-xl bg-surface-container border border-outline-variant/60 relative overflow-hidden cyan-glow-subtle">
-      <div class="absolute -top-24 -right-24 w-72 h-72 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-tertiary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<section class="surface-cave py-16 md:py-24 border-b border-slate-800" id="contato">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <!-- Coluna Esquerda: Chamada de Conversão + Canais Diretos -->
+      <div class="lg:col-span-5 space-y-6">
+        <p class="font-label-caps text-xs uppercase tracking-widest text-[#fbbf24] font-semibold">
+          Próximo Passo · Diagnóstico Técnico
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+          Precisa estruturar os dados da sua operação ou criar uma solução sob medida?
+        </h2>
+        <p class="text-base text-slate-300 leading-relaxed">
+          Envie um resumo do seu desafio em manutenção, BI industrial ou automação. Retorno em até 24h úteis para alinharmos uma conversa de diagnóstico.
+        </p>
 
-      <div class="relative z-10">
-        <!-- Cabeçalho de Conversão -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-outline-variant/40">
-          <div class="max-w-2xl">
-            <p class="eyebrow font-label-caps text-tertiary mb-2">PRÓXIMO PASSO // DIAGNÓSTICO TÉCNICO</p>
-            <h2 class="font-headline-lg text-2xl sm:text-3xl text-on-surface font-bold tracking-tight">
-              Precisa estruturar os dados da sua operação ou criar uma solução sob medida?
-            </h2>
-            <p class="font-body-md text-sm sm:text-base text-on-surface-variant mt-2 leading-relaxed">
-              Conte brevemente o cenário da sua manutenção, operação ou BI. Retorno em até 24h úteis para alinharmos uma conversa de diagnóstico.
-            </p>
+        <!-- Botões de Ação Direta -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a class="inline-flex items-center gap-2 px-6 py-3 cut-sm bg-[#22d3ee] text-[#08101c] text-sm font-bold hover:bg-[#67e8f9] transition-colors" href="mailto:morrone.dione@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20Diagn%C3%B3stico%20%E2%80%94%20Portal%20dos%20Dados">
+            <span class="material-symbols-outlined text-[18px]">mail</span>
+            <span>Agendar por E-mail</span>
+          </a>
+          <button type="button" id="copyEmailBtn" data-email="morrone.dione@gmail.com" class="inline-flex items-center gap-2 px-4 py-3 cut-sm border border-slate-600 text-slate-200 hover:border-[#22d3ee] hover:text-[#22d3ee] font-code-md text-xs font-semibold transition-colors">
+            <span class="material-symbols-outlined text-[16px]" id="copyEmailIcon">content_copy</span>
+            <span id="copyEmailLabel">Copiar E-mail</span>
+          </button>
+        </div>
+
+        <!-- Links Diretos Limpos -->
+        <div class="pt-6 border-t border-slate-800 space-y-3 text-sm">
+          <a class="flex items-center justify-between p-3.5 bg-[#11192c] border border-slate-800 hover:border-[#22d3ee] transition-colors group" href="mailto:morrone.dione@gmail.com">
+            <span class="font-code-md text-xs text-[#22d3ee]">morrone.dione@gmail.com</span>
+            <span class="material-symbols-outlined text-[16px] text-slate-400 group-hover:text-[#22d3ee]">arrow_forward</span>
+          </a>
+          <a class="flex items-center justify-between p-3.5 bg-[#11192c] border border-slate-800 hover:border-[#22d3ee] transition-colors group" href="https://www.linkedin.com/in/dione-nascimento-37287a233/" target="_blank" rel="noopener noreferrer">
+            <span class="text-slate-200 font-medium">LinkedIn Oficial</span>
+            <span class="material-symbols-outlined text-[16px] text-slate-400 group-hover:text-[#22d3ee]">open_in_new</span>
+          </a>
+          <a class="flex items-center justify-between p-3.5 bg-[#11192c] border border-slate-800 hover:border-[#22d3ee] transition-colors group" href="https://github.com/PortalDosDados" target="_blank" rel="noopener noreferrer">
+            <span class="text-slate-200 font-medium">GitHub · @PortalDosDados</span>
+            <span class="material-symbols-outlined text-[16px] text-slate-400 group-hover:text-[#22d3ee]">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Formulário em Card Claro de Alto Contraste -->
+      <div class="lg:col-span-7">
+        <form id="contactInteractiveForm" class="cut-lg bg-white text-slate-950 p-7 sm:p-9 space-y-5">
+          <div class="border-b border-slate-200 pb-4">
+            <span class="font-label-caps text-xs text-[#0891b2] font-bold uppercase tracking-wider">Briefing Rápido</span>
+            <h3 class="text-xl font-bold text-slate-950 mt-1">Conte sobre o seu projeto</h3>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-body-sm text-sm font-semibold hover:bg-primary-fixed active:scale-[0.98] transition-all cyan-glow-subtle" href="mailto:morrone.dione@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20Diagn%C3%B3stico%20%E2%80%94%20Portal%20dos%20Dados">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contactName" class="block font-label-caps text-[11px] text-slate-600 font-semibold uppercase mb-1.5">Seu Nome *</label>
+              <input type="text" id="contactName" required placeholder="Ex: Roberto Silva" class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-950 text-sm border border-slate-300 focus:border-[#0891b2] focus:bg-white focus:outline-none transition-colors" />
+            </div>
+            <div>
+              <label for="contactCompany" class="block font-label-caps text-[11px] text-slate-600 font-semibold uppercase mb-1.5">Empresa / Operação</label>
+              <input type="text" id="contactCompany" placeholder="Ex: Indústria / Manutenção" class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-950 text-sm border border-slate-300 focus:border-[#0891b2] focus:bg-white focus:outline-none transition-colors" />
+            </div>
+          </div>
+
+          <div>
+            <label for="contactSubject" class="block font-label-caps text-[11px] text-slate-600 font-semibold uppercase mb-1.5">Frente de Interesse *</label>
+            <select id="contactSubject" required class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-950 text-sm border border-slate-300 focus:border-[#0891b2] focus:bg-white focus:outline-none transition-colors">
+              <option value="BI & Analytics Industrial (Power BI / DAX / Custos)">BI &amp; Analytics Industrial (Power BI / DAX / Custos)</option>
+              <option value="Engenharia de Dados & ETL (Python / SQL / SAP PM / MES)">Engenharia de Dados &amp; ETL (Python / SQL / SAP PM / MES)</option>
+              <option value="Engenharia de Confiabilidade (MTBF / MTTR / Seis Sigma)">Engenharia de Confiabilidade (MTBF / MTTR / Seis Sigma)</option>
+              <option value="Aplicações & Automação (Flutter / Supabase / Power Apps)">Aplicações &amp; Automação (Flutter / Supabase / Power Apps)</option>
+              <option value="Treinamento / Palestra Técnica (In-Company)">Treinamento / Palestra Técnica (In-Company)</option>
+              <option value="Outro Desafio Operacional">Outro Desafio Operacional</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="contactMessage" class="block font-label-caps text-[11px] text-slate-600 font-semibold uppercase mb-1.5">Resumo do Desafio *</label>
+            <textarea id="contactMessage" rows="3" required placeholder="Descreva brevemente o objetivo, sistemas envolvidos (SAP, MES, SQL, Excel) ou o prazo esperado..." class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-950 text-sm border border-slate-300 focus:border-[#0891b2] focus:bg-white focus:outline-none transition-colors"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" id="btnSubmitEmail" data-channel="email" class="inline-flex items-center gap-2 px-6 py-3 cut-sm bg-[#0b111e] text-white text-sm font-bold hover:bg-slate-800 active:scale-[0.98] transition-all">
               <span class="material-symbols-outlined text-[18px]">mail</span>
-              <span>Agendar por E-mail</span>
-            </a>
-            <button type="button" id="copyEmailBtn" data-email="morrone.dione@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface hover:border-primary hover:text-primary font-code-md text-xs font-medium active:scale-[0.98] transition-all">
-              <span class="material-symbols-outlined text-[16px]" id="copyEmailIcon">content_copy</span>
-              <span id="copyEmailLabel">Copiar E-mail</span>
+              <span>Enviar por E-mail</span>
+            </button>
+            <button type="button" id="btnSubmitLinkedin" data-channel="linkedin" class="inline-flex items-center gap-2 px-5 py-3 cut-sm border border-slate-900 text-slate-950 hover:bg-slate-950 hover:text-white text-sm font-bold active:scale-[0.98] transition-all">
+              <span class="material-symbols-outlined text-[18px]">badge</span>
+              <span>Enviar via LinkedIn</span>
             </button>
           </div>
-        </div>
 
-        <!-- Formulário + Canais Oficiais -->
-        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <form id="contactInteractiveForm" class="lg:col-span-7 space-y-4 bg-surface-container-lowest/80 p-6 sm:p-7 rounded-xl border border-outline-variant/40">
-            <div class="font-label-caps text-xs text-primary tracking-wider uppercase mb-1 flex items-center gap-2">
-              <span class="material-symbols-outlined text-[16px]">terminal</span>
-              BRIEFING RÁPIDO DO PROJETO
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="contactName" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Seu Nome *</label>
-                <input type="text" id="contactName" required placeholder="Ex: Roberto Silva" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/50 focus:border-primary focus:outline-none transition-colors" />
-              </div>
-              <div>
-                <label for="contactCompany" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Empresa / Operação</label>
-                <input type="text" id="contactCompany" placeholder="Ex: Indústria / Manutenção" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/50 focus:border-primary focus:outline-none transition-colors" />
-              </div>
-            </div>
-
-            <div>
-              <label for="contactSubject" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Frente de Interesse *</label>
-              <select id="contactSubject" required class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/50 focus:border-primary focus:outline-none transition-colors">
-                <option value="BI & Analytics Industrial (Power BI / DAX / Custos)">BI &amp; Analytics Industrial (Power BI / DAX / Custos)</option>
-                <option value="Engenharia de Dados & ETL (Python / SQL / SAP PM / MES)">Engenharia de Dados &amp; ETL (Python / SQL / SAP PM / MES)</option>
-                <option value="Engenharia de Confiabilidade (MTBF / MTTR / Seis Sigma)">Engenharia de Confiabilidade (MTBF / MTTR / Seis Sigma)</option>
-                <option value="Aplicações & Automação (Flutter / Supabase / Power Apps)">Aplicações &amp; Automação (Flutter / Supabase / Power Apps)</option>
-                <option value="Treinamento / Palestra Técnica (In-Company)">Treinamento / Palestra Técnica (In-Company)</option>
-                <option value="Outro Desafio Operacional">Outro Desafio Operacional</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="contactMessage" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Resumo do Desafio *</label>
-              <textarea id="contactMessage" rows="3" required placeholder="Descreva brevemente o objetivo, sistemas envolvidos (SAP, MES, SQL, Excel) ou o prazo esperado..." class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/50 focus:border-primary focus:outline-none transition-colors"></textarea>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <button type="submit" id="btnSubmitEmail" data-channel="email" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-body-sm text-xs font-semibold hover:bg-primary-fixed active:scale-[0.98] transition-all cyan-glow-subtle">
-                <span class="material-symbols-outlined text-[16px]">mail</span>
-                <span>Enviar por E-mail</span>
-              </button>
-              <button type="button" id="btnSubmitLinkedin" data-channel="linkedin" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container border border-outline-variant/60 text-on-surface hover:border-primary hover:text-primary font-body-sm text-xs font-semibold active:scale-[0.98] transition-all">
-                <span class="material-symbols-outlined text-[16px]">badge</span>
-                <span>Enviar via LinkedIn</span>
-              </button>
-            </div>
-
-            <p id="formFeedbackMessage" class="text-xs font-label-caps text-tertiary hidden pt-1" role="status" aria-live="polite"></p>
-          </form>
-
-          <!-- Cards de Canais Oficiais -->
-          <div class="lg:col-span-5 flex flex-col gap-3.5">
-            <a class="card-studio p-5 flex flex-col justify-between group" href="mailto:morrone.dione@gmail.com?subject=Contato%20%E2%80%94%20Portal%20dos%20Dados">
-              <div class="flex items-center justify-between text-primary mb-2">
-                <span class="material-symbols-outlined text-[22px]">mail</span>
-                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-              </div>
-              <div>
-                <div class="text-sm text-on-surface font-bold">E-mail Profissional</div>
-                <div class="font-code-md text-xs text-primary mt-0.5">morrone.dione@gmail.com</div>
-              </div>
-            </a>
-
-            <a class="card-studio p-5 flex flex-col justify-between group" href="https://www.linkedin.com/in/dione-nascimento-37287a233/" target="_blank" rel="noopener noreferrer">
-              <div class="flex items-center justify-between text-tertiary mb-2">
-                <span class="material-symbols-outlined text-[22px]">badge</span>
-                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">open_in_new</span>
-              </div>
-              <div>
-                <div class="text-sm text-on-surface font-bold">LinkedIn Oficial</div>
-                <div class="text-xs text-on-surface-variant mt-0.5">Conexão direta e networking industrial</div>
-              </div>
-            </a>
-
-            <a class="card-studio p-5 flex flex-col justify-between group" href="https://github.com/PortalDosDados" target="_blank" rel="noopener noreferrer">
-              <div class="flex items-center justify-between text-on-surface-variant group-hover:text-primary mb-2">
-                <span class="material-symbols-outlined text-[22px]">code_blocks</span>
-                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">open_in_new</span>
-              </div>
-              <div>
-                <div class="text-sm text-on-surface font-bold">GitHub · Portal dos Dados</div>
-                <div class="text-xs text-on-surface-variant mt-0.5">Repositórios, scripts e arquitetura aberta</div>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <!-- Rodapé de SLA -->
-        <div class="mt-8 pt-5 border-t border-outline-variant/30 flex flex-wrap items-center justify-between gap-3 text-[11px] font-label-caps text-outline">
-          <span>FORTALEZA - CE · ATENDIMENTO BRASIL E REMOTO</span>
-          <span>RETORNO MÉDIO: &lt; 24H ÚTEIS</span>
-          <span>FUSO: BRASÍLIA (GMT-3)</span>
-        </div>
+          <p id="formFeedbackMessage" class="text-xs font-label-caps text-[#059669] font-semibold hidden pt-1" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </div>
 </section>
 </main>
 <!-- ========================================================================= -->
-<!-- 10. FOOTER COMPACTO (PORTAL DOS DADOS)                                    -->
+<!-- 10. FOOTER EDITORIAL (BLOCO ESCURO — PORTAL DOS DADOS)                    -->
 <!-- ========================================================================= -->
-<footer class="bg-surface-container-lowest text-on-surface border-t border-outline-variant/40">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-outline-variant/30">
-      <!-- Coluna 1: Marca e Posicionamento -->
-      <div class="md:col-span-5 space-y-3">
-        <a class="inline-flex items-center gap-2.5" href="index.html#inicio">
-          <div class="w-8 h-8 rounded-lg bg-surface-container border border-primary/40 flex items-center justify-center text-primary">
-            <span class="material-symbols-outlined text-[18px]">hub</span>
+<footer class="surface-cave text-slate-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
+      <!-- Coluna 1: Marca e Localidade -->
+      <div class="md:col-span-5 space-y-4">
+        <a class="inline-flex items-center gap-3" href="index.html#inicio">
+          <div class="w-9 h-9 cut-sm bg-[#22d3ee] text-[#08101c] flex items-center justify-center font-bold">
+            <span class="material-symbols-outlined text-[20px]">hub</span>
           </div>
-          <span class="font-headline-sm text-base font-bold text-on-surface tracking-tight">Portal dos Dados</span>
+          <span class="font-display-xl text-base font-extrabold text-white tracking-wider uppercase">PORTAL DOS DADOS</span>
         </a>
-        <p class="text-sm text-on-surface-variant leading-relaxed max-w-sm">
+        <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
           Consultoria em BI Industrial, Engenharia de Dados, Confiabilidade e Apps de Campo conduzida por Dione Nascimento.
         </p>
-        <p class="font-label-caps text-[11px] text-outline">
-          Fortaleza - CE · Atendimento Brasil e Remoto
-        </p>
+        <div class="inline-flex items-center gap-2 cut-sm bg-[#fbbf24] text-[#08101c] px-3 py-1 font-label-caps text-[10px] font-bold uppercase tracking-wider">
+          Fortaleza - CE · Brasil &amp; Remoto
+        </div>
       </div>
 
-      <!-- Coluna 2: Navegação Rápida -->
+      <!-- Coluna 2: Navegação -->
       <div class="md:col-span-3 space-y-3">
-        <h3 class="font-label-caps text-xs text-primary uppercase tracking-wider font-semibold">Navegação</h3>
-        <nav aria-label="Navegação do Rodapé" class="flex flex-col gap-2 text-sm">
-          <a class="text-on-surface-variant hover:text-primary transition-colors" href="index.html#inicio">Início</a>
-          <a class="text-on-surface-variant hover:text-primary transition-colors" href="index.html#solucoes">Soluções</a>
-          <a class="text-on-surface-variant hover:text-primary transition-colors" href="index.html#projetos">Projetos Reais</a>
-          <a class="text-on-surface-variant hover:text-primary transition-colors" href="index.html#sobre">Arquitetura &amp; Sobre</a>
-          <a class="text-on-surface-variant hover:text-primary transition-colors" href="index.html#youtube">YouTube</a>
-          <a class="text-on-surface-variant hover:text-primary transition-colors" href="curriculo.html">Currículo Completo</a>
+        <h3 class="font-label-caps text-xs text-white uppercase tracking-wider font-bold">Navegação</h3>
+        <nav aria-label="Navegação do Rodapé" class="flex flex-col gap-2.5 text-sm">
+          <a class="nav-editorial text-slate-400 w-fit" href="index.html#inicio">Início</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="index.html#solucoes">Soluções</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="index.html#especialidades">Especialidades</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="index.html#projetos">Projetos Reais</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="index.html#sobre">Sobre</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="curriculo.html">Currículo Completo</a>
         </nav>
       </div>
 
       <!-- Coluna 3: Canais Diretos -->
       <div class="md:col-span-4 space-y-3">
-        <h3 class="font-label-caps text-xs text-primary uppercase tracking-wider font-semibold">Canais Diretos</h3>
+        <h3 class="font-label-caps text-xs text-white uppercase tracking-wider font-bold">Canais Diretos</h3>
         <div class="flex flex-col gap-2.5 text-sm">
-          <a class="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="mailto:morrone.dione@gmail.com">
-            <span class="material-symbols-outlined text-[16px]">mail</span>
-            <span class="font-code-md text-xs">morrone.dione@gmail.com</span>
-          </a>
-          <a class="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="https://www.linkedin.com/in/dione-nascimento-37287a233/" target="_blank" rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[16px]">badge</span>
-            <span>LinkedIn</span>
-          </a>
-          <a class="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="https://github.com/PortalDosDados" target="_blank" rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[16px]">code_blocks</span>
-            <span>GitHub (@PortalDosDados)</span>
-          </a>
-          <a class="inline-flex items-center gap-2 text-on-surface-variant hover:text-secondary transition-colors" href="https://www.youtube.com/@Portal_dos_Dados" target="_blank" rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[16px]">smart_display</span>
-            <span>YouTube (@Portal_dos_Dados)</span>
-          </a>
+          <a class="nav-editorial text-slate-400 w-fit font-code-md text-xs" href="mailto:morrone.dione@gmail.com">morrone.dione@gmail.com</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="https://www.linkedin.com/in/dione-nascimento-37287a233/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="https://github.com/PortalDosDados" target="_blank" rel="noopener noreferrer">GitHub (@PortalDosDados)</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="https://www.youtube.com/@Portal_dos_Dados" target="_blank" rel="noopener noreferrer">YouTube (@Portal_dos_Dados)</a>
         </div>
       </div>
     </div>
 
-    <!-- Linha de Copyright -->
-    <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-on-surface-variant">
-      <p>
-        © <span id="currentYear">2026</span> Portal dos Dados · Dione Nascimento. Todos os direitos reservados.
-      </p>
-      <a class="font-label-caps text-[11px] text-primary hover:underline" href="index.html#contato">
-        Agendar Diagnóstico →
-      </a>
+    <!-- Copyright -->
+    <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+      <p>© <span id="currentYear">2026</span> Portal dos Dados · Dione Nascimento. Todos os direitos reservados.</p>
+      <span class="font-label-caps text-[10px] uppercase tracking-wider">Fuso: Brasília (GMT-3)</span>
     </div>
   </div>
 </footer>

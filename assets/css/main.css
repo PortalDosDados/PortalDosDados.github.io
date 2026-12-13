@@ -62,6 +62,7 @@
   --primary-strong: #06b6d4;
   --on-primary: rgb(var(--c-on-primary));
   --radius-sm: 8px;
+  --font-display: 'Geologica', 'Inter', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
   color-scheme: dark;
@@ -168,7 +169,81 @@ html {
 
 /* ---------- Tipografia Editorial & Harmônica ---------- */
 h1, h2, h3 {
+  font-family: var(--font-display);
   text-wrap: balance;
+}
+
+/* ---------- Assinatura Visual: Cantos Chanfrados a 45° (Industrial Cut) ---------- */
+.cut-sm {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.cut {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+
+.cut-lg {
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+}
+
+/* Blocos de Color-Blocking (Alternância Escuro / Claro de Alto Contraste) */
+.surface-cave {
+  background-color: #090f1a;
+  color: #f1f5f9;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 45%, rgba(30, 58, 95, 0.28), transparent 70%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(226, 232, 240, 0.045) 0px,
+      rgba(226, 232, 240, 0.045) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(9, 15, 26, 0.65) 0px,
+      rgba(9, 15, 26, 0.65) 3px,
+      transparent 3px,
+      transparent 9px
+    );
+}
+
+.surface-ice {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.surface-ice-alt {
+  background-color: #e8eef6;
+  color: #0f172a;
+}
+
+/* Facho de luz sutil no Hero */
+.hero-beam {
+  background: radial-gradient(65% 60% at 78% 42%, rgba(34, 211, 238, 0.14), rgba(245, 158, 11, 0.06) 45%, transparent 72%);
+}
+
+/* Fusão suave nas bordas laterais e topo do mascote sobre .surface-cave */
+.hero-artwork-blend {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Link com sublinhado editorial */
+.nav-editorial {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: rgba(148, 163, 184, 0.35);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.nav-editorial:hover {
+  color: #22d3ee;
+  text-decoration-color: #22d3ee;
 }
 
 .eyebrow {

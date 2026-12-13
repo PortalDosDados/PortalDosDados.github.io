@@ -24,7 +24,7 @@
   <!-- Fonts & Material Symbols -->
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 
   <!-- Estilos Compartilhados e Tokens de Tema -->
@@ -787,72 +787,56 @@
 </section>
 </main>
 <!-- ========================================================================= -->
-<!-- 10. FOOTER COMPACTO (PORTAL DOS DADOS)                                    -->
+<!-- 10. FOOTER EDITORIAL (BLOCO ESCURO — PORTAL DOS DADOS)                    -->
 <!-- ========================================================================= -->
-<footer class="bg-surface-container-lowest text-on-surface border-t border-outline-variant/40">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-outline-variant/30">
-      <!-- Coluna 1: Marca e Posicionamento -->
-      <div class="md:col-span-5 space-y-3">
-        <a class="inline-flex items-center gap-2.5" href="index.html#inicio">
-          <div class="w-8 h-8 rounded-lg bg-surface-container border border-primary/40 flex items-center justify-center text-primary">
-            <span class="material-symbols-outlined text-[18px]">hub</span>
+<footer class="surface-cave text-slate-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
+      <!-- Coluna 1: Marca e Localidade -->
+      <div class="md:col-span-5 space-y-4">
+        <a class="inline-flex items-center gap-3" href="index.html#inicio">
+          <div class="w-9 h-9 cut-sm bg-[#22d3ee] text-[#08101c] flex items-center justify-center font-bold">
+            <span class="material-symbols-outlined text-[20px]">hub</span>
           </div>
-          <span class="font-headline-sm text-base font-bold text-on-surface tracking-tight">Portal dos Dados</span>
+          <span class="font-display-xl text-base font-extrabold text-white tracking-wider uppercase">PORTAL DOS DADOS</span>
         </a>
-        <p class="text-sm text-on-surface-variant leading-relaxed max-w-sm">
+        <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
           Consultoria em BI Industrial, Engenharia de Dados, Confiabilidade e Apps de Campo conduzida por Dione Nascimento.
         </p>
-        <p class="font-label-caps text-[11px] text-outline">
-          Fortaleza - CE · Atendimento Brasil e Remoto
-        </p>
+        <div class="inline-flex items-center gap-2 cut-sm bg-[#fbbf24] text-[#08101c] px-3 py-1 font-label-caps text-[10px] font-bold uppercase tracking-wider">
+          Fortaleza - CE · Brasil &amp; Remoto
+        </div>
       </div>
 
-      <!-- Coluna 2: Navegação Rápida -->
+      <!-- Coluna 2: Navegação -->
       <div class="md:col-span-3 space-y-3">
-        <h3 class="font-label-caps text-xs text-primary uppercase tracking-wider font-semibold">Navegação</h3>
-        <nav aria-label="Navegação do Rodapé" class="flex flex-col gap-2 text-sm">
-          <a class="text-on-surface-variant hover:text-primary transition-colors" href="index.html#inicio">Início</a>
-          <a class="text-on-surface-variant hover:text-primary transition-colors" href="index.html#solucoes">Soluções</a>
-          <a class="text-on-surface-variant hover:text-primary transition-colors" href="index.html#projetos">Projetos Reais</a>
-          <a class="text-on-surface-variant hover:text-primary transition-colors" href="index.html#sobre">Arquitetura &amp; Sobre</a>
-          <a class="text-on-surface-variant hover:text-primary transition-colors" href="index.html#youtube">YouTube</a>
-          <a class="text-on-surface-variant hover:text-primary transition-colors" href="curriculo.html">Currículo Completo</a>
+        <h3 class="font-label-caps text-xs text-white uppercase tracking-wider font-bold">Navegação</h3>
+        <nav aria-label="Navegação do Rodapé" class="flex flex-col gap-2.5 text-sm">
+          <a class="nav-editorial text-slate-400 w-fit" href="index.html#inicio">Início</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="index.html#solucoes">Soluções</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="index.html#especialidades">Especialidades</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="index.html#projetos">Projetos Reais</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="index.html#sobre">Sobre</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="curriculo.html">Currículo Completo</a>
         </nav>
       </div>
 
       <!-- Coluna 3: Canais Diretos -->
       <div class="md:col-span-4 space-y-3">
-        <h3 class="font-label-caps text-xs text-primary uppercase tracking-wider font-semibold">Canais Diretos</h3>
+        <h3 class="font-label-caps text-xs text-white uppercase tracking-wider font-bold">Canais Diretos</h3>
         <div class="flex flex-col gap-2.5 text-sm">
-          <a class="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="mailto:morrone.dione@gmail.com">
-            <span class="material-symbols-outlined text-[16px]">mail</span>
-            <span class="font-code-md text-xs">morrone.dione@gmail.com</span>
-          </a>
-          <a class="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="https://www.linkedin.com/in/dione-nascimento-37287a233/" target="_blank" rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[16px]">badge</span>
-            <span>LinkedIn</span>
-          </a>
-          <a class="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="https://github.com/PortalDosDados" target="_blank" rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[16px]">code_blocks</span>
-            <span>GitHub (@PortalDosDados)</span>
-          </a>
-          <a class="inline-flex items-center gap-2 text-on-surface-variant hover:text-secondary transition-colors" href="https://www.youtube.com/@Portal_dos_Dados" target="_blank" rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[16px]">smart_display</span>
-            <span>YouTube (@Portal_dos_Dados)</span>
-          </a>
+          <a class="nav-editorial text-slate-400 w-fit font-code-md text-xs" href="mailto:morrone.dione@gmail.com">morrone.dione@gmail.com</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="https://www.linkedin.com/in/dione-nascimento-37287a233/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="https://github.com/PortalDosDados" target="_blank" rel="noopener noreferrer">GitHub (@PortalDosDados)</a>
+          <a class="nav-editorial text-slate-400 w-fit" href="https://www.youtube.com/@Portal_dos_Dados" target="_blank" rel="noopener noreferrer">YouTube (@Portal_dos_Dados)</a>
         </div>
       </div>
     </div>
 
-    <!-- Linha de Copyright -->
-    <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-on-surface-variant">
-      <p>
-        © <span id="currentYear">2026</span> Portal dos Dados · Dione Nascimento. Todos os direitos reservados.
-      </p>
-      <a class="font-label-caps text-[11px] text-primary hover:underline" href="index.html#contato">
-        Agendar Diagnóstico →
-      </a>
+    <!-- Copyright -->
+    <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+      <p>© <span id="currentYear">2026</span> Portal dos Dados · Dione Nascimento. Todos os direitos reservados.</p>
+      <span class="font-label-caps text-[10px] uppercase tracking-wider">Fuso: Brasília (GMT-3)</span>
     </div>
   </div>
 </footer>

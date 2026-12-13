@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 4. Destaque Ativo de Seção na Navbar (ScrollSpy)
   const navLinks = document.querySelectorAll('.nav-section-link');
-  const observedSections = ['inicio', 'solucoes', 'projetos', 'sobre', 'youtube', 'contato']
+  const observedSections = ['inicio', 'solucoes', 'especialidades', 'projetos', 'sobre', 'youtube', 'contato']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -114,11 +114,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const href = link.getAttribute('href');
       const isMatch = href === `#${activeId}`;
       if (isMatch) {
-        link.classList.add('text-primary', 'border-b-2', 'border-primary', 'pb-1');
-        link.classList.remove('text-on-surface-variant');
+        link.classList.add('text-[#22d3ee]');
+        link.classList.remove('text-slate-300');
       } else {
-        link.classList.remove('text-primary', 'border-b-2', 'border-primary', 'pb-1');
-        link.classList.add('text-on-surface-variant');
+        link.classList.remove('text-[#22d3ee]');
+        link.classList.add('text-slate-300');
       }
     });
   };

@@ -22,11 +22,9 @@ const PORTFOLIO = {
     },
 
     stats: [
-      { value: 15, suffix: '+', label: 'Anos na Indústria' },
-      { value: 10, suffix: '', label: 'Anos em Siderurgia' },
-      { value: 5, suffix: '+', label: 'Anos com Power BI' },
-      { value: 10, suffix: '+', label: 'Automações' },
-      { value: 5, suffix: '+', label: 'Projetos Estratégicos' },
+      { value: 15, suffix: '+', label: 'Anos na indústria' },
+      { value: 50, suffix: '+', label: 'Soluções de BI e automação' },
+      { value: 4, suffix: '+', label: 'Anos capacitando profissionais' },
     ],
 
     projectCategories: [

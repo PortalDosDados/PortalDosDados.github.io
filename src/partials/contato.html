@@ -1,131 +1,99 @@
 <!-- ========================================================================= -->
-<!-- 9. CTA FINAL DE CONVERSÃO & CONTATO INTERATIVO (E-MAIL + LINKEDIN)        -->
+<!-- 9. CTA FINAL & CONTATO INTERATIVO (BLOCO ESCURO DE CONVERSÃO)             -->
 <!-- ========================================================================= -->
-<section class="section-rim rim-industrial py-16 md:py-24 relative" id="contato">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <!-- Banner CTA Destacado -->
-    <div class="p-6 sm:p-10 rounded-xl bg-surface-container border border-outline-variant/60 relative overflow-hidden cyan-glow-subtle">
-      <div class="absolute -top-24 -right-24 w-72 h-72 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-tertiary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<section class="surface-cave py-16 md:py-24 border-b border-slate-800" id="contato">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <!-- Coluna Esquerda: Chamada de Conversão + Canais Diretos -->
+      <div class="lg:col-span-5 space-y-6">
+        <p class="font-label-caps text-xs uppercase tracking-widest text-[#fbbf24] font-semibold">
+          Próximo Passo · Diagnóstico Técnico
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+          Precisa estruturar os dados da sua operação ou criar uma solução sob medida?
+        </h2>
+        <p class="text-base text-slate-300 leading-relaxed">
+          Envie um resumo do seu desafio em manutenção, BI industrial ou automação. Retorno em até 24h úteis para alinharmos uma conversa de diagnóstico.
+        </p>
 
-      <div class="relative z-10">
-        <!-- Cabeçalho de Conversão -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-outline-variant/40">
-          <div class="max-w-2xl">
-            <p class="eyebrow font-label-caps text-tertiary mb-2">PRÓXIMO PASSO // DIAGNÓSTICO TÉCNICO</p>
-            <h2 class="font-headline-lg text-2xl sm:text-3xl text-on-surface font-bold tracking-tight">
-              Precisa estruturar os dados da sua operação ou criar uma solução sob medida?
-            </h2>
-            <p class="font-body-md text-sm sm:text-base text-on-surface-variant mt-2 leading-relaxed">
-              Conte brevemente o cenário da sua manutenção, operação ou BI. Retorno em até 24h úteis para alinharmos uma conversa de diagnóstico.
-            </p>
+        <!-- Botões de Ação Direta -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a class="inline-flex items-center gap-2 px-6 py-3 cut-sm bg-[#22d3ee] text-[#08101c] text-sm font-bold hover:bg-[#67e8f9] transition-colors" href="mailto:morrone.dione@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20Diagn%C3%B3stico%20%E2%80%94%20Portal%20dos%20Dados">
+            <span class="material-symbols-outlined text-[18px]">mail</span>
+            <span>Agendar por E-mail</span>
+          </a>
+          <button type="button" id="copyEmailBtn" data-email="morrone.dione@gmail.com" class="inline-flex items-center gap-2 px-4 py-3 cut-sm border border-slate-600 text-slate-200 hover:border-[#22d3ee] hover:text-[#22d3ee] font-code-md text-xs font-semibold transition-colors">
+            <span class="material-symbols-outlined text-[16px]" id="copyEmailIcon">content_copy</span>
+            <span id="copyEmailLabel">Copiar E-mail</span>
+          </button>
+        </div>
+
+        <!-- Links Diretos Limpos -->
+        <div class="pt-6 border-t border-slate-800 space-y-3 text-sm">
+          <a class="flex items-center justify-between p-3.5 bg-[#11192c] border border-slate-800 hover:border-[#22d3ee] transition-colors group" href="mailto:morrone.dione@gmail.com">
+            <span class="font-code-md text-xs text-[#22d3ee]">morrone.dione@gmail.com</span>
+            <span class="material-symbols-outlined text-[16px] text-slate-400 group-hover:text-[#22d3ee]">arrow_forward</span>
+          </a>
+          <a class="flex items-center justify-between p-3.5 bg-[#11192c] border border-slate-800 hover:border-[#22d3ee] transition-colors group" href="https://www.linkedin.com/in/dione-nascimento-37287a233/" target="_blank" rel="noopener noreferrer">
+            <span class="text-slate-200 font-medium">LinkedIn Oficial</span>
+            <span class="material-symbols-outlined text-[16px] text-slate-400 group-hover:text-[#22d3ee]">open_in_new</span>
+          </a>
+          <a class="flex items-center justify-between p-3.5 bg-[#11192c] border border-slate-800 hover:border-[#22d3ee] transition-colors group" href="https://github.com/PortalDosDados" target="_blank" rel="noopener noreferrer">
+            <span class="text-slate-200 font-medium">GitHub · @PortalDosDados</span>
+            <span class="material-symbols-outlined text-[16px] text-slate-400 group-hover:text-[#22d3ee]">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Formulário em Card Claro de Alto Contraste -->
+      <div class="lg:col-span-7">
+        <form id="contactInteractiveForm" class="cut-lg bg-white text-slate-950 p-7 sm:p-9 space-y-5">
+          <div class="border-b border-slate-200 pb-4">
+            <span class="font-label-caps text-xs text-[#0891b2] font-bold uppercase tracking-wider">Briefing Rápido</span>
+            <h3 class="text-xl font-bold text-slate-950 mt-1">Conte sobre o seu projeto</h3>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-body-sm text-sm font-semibold hover:bg-primary-fixed active:scale-[0.98] transition-all cyan-glow-subtle" href="mailto:morrone.dione@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20Diagn%C3%B3stico%20%E2%80%94%20Portal%20dos%20Dados">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contactName" class="block font-label-caps text-[11px] text-slate-600 font-semibold uppercase mb-1.5">Seu Nome *</label>
+              <input type="text" id="contactName" required placeholder="Ex: Roberto Silva" class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-950 text-sm border border-slate-300 focus:border-[#0891b2] focus:bg-white focus:outline-none transition-colors" />
+            </div>
+            <div>
+              <label for="contactCompany" class="block font-label-caps text-[11px] text-slate-600 font-semibold uppercase mb-1.5">Empresa / Operação</label>
+              <input type="text" id="contactCompany" placeholder="Ex: Indústria / Manutenção" class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-950 text-sm border border-slate-300 focus:border-[#0891b2] focus:bg-white focus:outline-none transition-colors" />
+            </div>
+          </div>
+
+          <div>
+            <label for="contactSubject" class="block font-label-caps text-[11px] text-slate-600 font-semibold uppercase mb-1.5">Frente de Interesse *</label>
+            <select id="contactSubject" required class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-950 text-sm border border-slate-300 focus:border-[#0891b2] focus:bg-white focus:outline-none transition-colors">
+              <option value="BI & Analytics Industrial (Power BI / DAX / Custos)">BI &amp; Analytics Industrial (Power BI / DAX / Custos)</option>
+              <option value="Engenharia de Dados & ETL (Python / SQL / SAP PM / MES)">Engenharia de Dados &amp; ETL (Python / SQL / SAP PM / MES)</option>
+              <option value="Engenharia de Confiabilidade (MTBF / MTTR / Seis Sigma)">Engenharia de Confiabilidade (MTBF / MTTR / Seis Sigma)</option>
+              <option value="Aplicações & Automação (Flutter / Supabase / Power Apps)">Aplicações &amp; Automação (Flutter / Supabase / Power Apps)</option>
+              <option value="Treinamento / Palestra Técnica (In-Company)">Treinamento / Palestra Técnica (In-Company)</option>
+              <option value="Outro Desafio Operacional">Outro Desafio Operacional</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="contactMessage" class="block font-label-caps text-[11px] text-slate-600 font-semibold uppercase mb-1.5">Resumo do Desafio *</label>
+            <textarea id="contactMessage" rows="3" required placeholder="Descreva brevemente o objetivo, sistemas envolvidos (SAP, MES, SQL, Excel) ou o prazo esperado..." class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-950 text-sm border border-slate-300 focus:border-[#0891b2] focus:bg-white focus:outline-none transition-colors"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" id="btnSubmitEmail" data-channel="email" class="inline-flex items-center gap-2 px-6 py-3 cut-sm bg-[#0b111e] text-white text-sm font-bold hover:bg-slate-800 active:scale-[0.98] transition-all">
               <span class="material-symbols-outlined text-[18px]">mail</span>
-              <span>Agendar por E-mail</span>
-            </a>
-            <button type="button" id="copyEmailBtn" data-email="morrone.dione@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface hover:border-primary hover:text-primary font-code-md text-xs font-medium active:scale-[0.98] transition-all">
-              <span class="material-symbols-outlined text-[16px]" id="copyEmailIcon">content_copy</span>
-              <span id="copyEmailLabel">Copiar E-mail</span>
+              <span>Enviar por E-mail</span>
+            </button>
+            <button type="button" id="btnSubmitLinkedin" data-channel="linkedin" class="inline-flex items-center gap-2 px-5 py-3 cut-sm border border-slate-900 text-slate-950 hover:bg-slate-950 hover:text-white text-sm font-bold active:scale-[0.98] transition-all">
+              <span class="material-symbols-outlined text-[18px]">badge</span>
+              <span>Enviar via LinkedIn</span>
             </button>
           </div>
-        </div>
 
-        <!-- Formulário + Canais Oficiais -->
-        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <form id="contactInteractiveForm" class="lg:col-span-7 space-y-4 bg-surface-container-lowest/80 p-6 sm:p-7 rounded-xl border border-outline-variant/40">
-            <div class="font-label-caps text-xs text-primary tracking-wider uppercase mb-1 flex items-center gap-2">
-              <span class="material-symbols-outlined text-[16px]">terminal</span>
-              BRIEFING RÁPIDO DO PROJETO
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="contactName" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Seu Nome *</label>
-                <input type="text" id="contactName" required placeholder="Ex: Roberto Silva" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/50 focus:border-primary focus:outline-none transition-colors" />
-              </div>
-              <div>
-                <label for="contactCompany" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Empresa / Operação</label>
-                <input type="text" id="contactCompany" placeholder="Ex: Indústria / Manutenção" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/50 focus:border-primary focus:outline-none transition-colors" />
-              </div>
-            </div>
-
-            <div>
-              <label for="contactSubject" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Frente de Interesse *</label>
-              <select id="contactSubject" required class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/50 focus:border-primary focus:outline-none transition-colors">
-                <option value="BI & Analytics Industrial (Power BI / DAX / Custos)">BI &amp; Analytics Industrial (Power BI / DAX / Custos)</option>
-                <option value="Engenharia de Dados & ETL (Python / SQL / SAP PM / MES)">Engenharia de Dados &amp; ETL (Python / SQL / SAP PM / MES)</option>
-                <option value="Engenharia de Confiabilidade (MTBF / MTTR / Seis Sigma)">Engenharia de Confiabilidade (MTBF / MTTR / Seis Sigma)</option>
-                <option value="Aplicações & Automação (Flutter / Supabase / Power Apps)">Aplicações &amp; Automação (Flutter / Supabase / Power Apps)</option>
-                <option value="Treinamento / Palestra Técnica (In-Company)">Treinamento / Palestra Técnica (In-Company)</option>
-                <option value="Outro Desafio Operacional">Outro Desafio Operacional</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="contactMessage" class="block font-label-caps text-[11px] text-on-surface-variant mb-1">Resumo do Desafio *</label>
-              <textarea id="contactMessage" rows="3" required placeholder="Descreva brevemente o objetivo, sistemas envolvidos (SAP, MES, SQL, Excel) ou o prazo esperado..." class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm border border-outline-variant/50 focus:border-primary focus:outline-none transition-colors"></textarea>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <button type="submit" id="btnSubmitEmail" data-channel="email" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-body-sm text-xs font-semibold hover:bg-primary-fixed active:scale-[0.98] transition-all cyan-glow-subtle">
-                <span class="material-symbols-outlined text-[16px]">mail</span>
-                <span>Enviar por E-mail</span>
-              </button>
-              <button type="button" id="btnSubmitLinkedin" data-channel="linkedin" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container border border-outline-variant/60 text-on-surface hover:border-primary hover:text-primary font-body-sm text-xs font-semibold active:scale-[0.98] transition-all">
-                <span class="material-symbols-outlined text-[16px]">badge</span>
-                <span>Enviar via LinkedIn</span>
-              </button>
-            </div>
-
-            <p id="formFeedbackMessage" class="text-xs font-label-caps text-tertiary hidden pt-1" role="status" aria-live="polite"></p>
-          </form>
-
-          <!-- Cards de Canais Oficiais -->
-          <div class="lg:col-span-5 flex flex-col gap-3.5">
-            <a class="card-studio p-5 flex flex-col justify-between group" href="mailto:morrone.dione@gmail.com?subject=Contato%20%E2%80%94%20Portal%20dos%20Dados">
-              <div class="flex items-center justify-between text-primary mb-2">
-                <span class="material-symbols-outlined text-[22px]">mail</span>
-                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-              </div>
-              <div>
-                <div class="text-sm text-on-surface font-bold">E-mail Profissional</div>
-                <div class="font-code-md text-xs text-primary mt-0.5">morrone.dione@gmail.com</div>
-              </div>
-            </a>
-
-            <a class="card-studio p-5 flex flex-col justify-between group" href="https://www.linkedin.com/in/dione-nascimento-37287a233/" target="_blank" rel="noopener noreferrer">
-              <div class="flex items-center justify-between text-tertiary mb-2">
-                <span class="material-symbols-outlined text-[22px]">badge</span>
-                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">open_in_new</span>
-              </div>
-              <div>
-                <div class="text-sm text-on-surface font-bold">LinkedIn Oficial</div>
-                <div class="text-xs text-on-surface-variant mt-0.5">Conexão direta e networking industrial</div>
-              </div>
-            </a>
-
-            <a class="card-studio p-5 flex flex-col justify-between group" href="https://github.com/PortalDosDados" target="_blank" rel="noopener noreferrer">
-              <div class="flex items-center justify-between text-on-surface-variant group-hover:text-primary mb-2">
-                <span class="material-symbols-outlined text-[22px]">code_blocks</span>
-                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">open_in_new</span>
-              </div>
-              <div>
-                <div class="text-sm text-on-surface font-bold">GitHub · Portal dos Dados</div>
-                <div class="text-xs text-on-surface-variant mt-0.5">Repositórios, scripts e arquitetura aberta</div>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <!-- Rodapé de SLA -->
-        <div class="mt-8 pt-5 border-t border-outline-variant/30 flex flex-wrap items-center justify-between gap-3 text-[11px] font-label-caps text-outline">
-          <span>FORTALEZA - CE · ATENDIMENTO BRASIL E REMOTO</span>
-          <span>RETORNO MÉDIO: &lt; 24H ÚTEIS</span>
-          <span>FUSO: BRASÍLIA (GMT-3)</span>
-        </div>
+          <p id="formFeedbackMessage" class="text-xs font-label-caps text-[#059669] font-semibold hidden pt-1" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </div>
