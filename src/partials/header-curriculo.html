@@ -1,38 +1,60 @@
-
 <!-- ========================================================================= -->
-<!-- 1. NAVBAR (PÁGINA DE CURRÍCULO DETALHADO)                                 -->
+<!-- 1. HEADER FIXO (PÁGINA DE CURRÍCULO — ESTILO EDITORIAL PORTAL DOS DADOS)  -->
 <!-- ========================================================================= -->
-<header class="bg-background/90 backdrop-blur-md text-primary sticky top-0 z-50 border-b border-outline-variant/30">
-  <div class="flex justify-between items-center w-full px-4 md:px-12 max-w-7xl mx-auto h-16">
-    <!-- Brand Logo / Retorno ao Portfólio -->
-    <a class="flex items-center gap-2 group" href="index.html" title="Retornar à página inicial do portfólio">
-      <div class="w-8 h-8 rounded-lg bg-surface-container-high border border-primary/40 flex items-center justify-center text-primary group-hover:cyan-glow transition-all">
-        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+<header class="bg-[#0b111e]/95 backdrop-blur-md text-slate-100 sticky top-0 z-50 border-b border-slate-800/80">
+  <div class="flex justify-between items-center w-full px-4 sm:px-8 max-w-7xl mx-auto h-[72px] gap-4">
+    <!-- Brand Logo Geométrico / Retorno ao Portfólio -->
+    <a class="flex items-center gap-3 group shrink-0" href="index.html" title="Retornar à página inicial do Portal dos Dados">
+      <div class="w-9 h-9 cut-sm bg-[#22d3ee] text-[#08101c] flex items-center justify-center font-bold transition-transform group-hover:scale-105">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
       </div>
-      <div class="flex flex-col">
-        <span class="font-metric-display text-sm text-primary tracking-widest uppercase font-bold">DN // CURRÍCULO</span>
-        <span class="font-label-caps text-[9px] text-on-surface-variant uppercase tracking-wider">HISTÓRICO OPERACIONAL 15 ANOS</span>
+      <div class="flex flex-col leading-none">
+        <span class="font-display-xl text-sm sm:text-[15px] text-white tracking-wider uppercase font-extrabold">PORTAL DOS DADOS</span>
+        <span class="font-label-caps text-[9px] text-slate-400 uppercase tracking-widest mt-1">CURRÍCULO · DIONE NASCIMENTO</span>
       </div>
     </a>
 
-    <!-- Ações Centrais e Direita -->
-    <div class="flex items-center gap-2.5">
-      <!-- Botão Voltar ao Portfólio -->
-      <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant/40 text-on-surface hover:text-primary hover:border-primary font-code-md text-xs font-semibold active:scale-[0.98] transition-all" href="index.html">
-        <span class="material-symbols-outlined text-[16px]">home</span>
-        <span class="hidden sm:inline">Portfólio de Soluções</span>
+    <!-- Desktop Navigation Links -->
+    <nav aria-label="Navegação do Currículo" class="hidden lg:flex items-center gap-7">
+      <a class="nav-editorial whitespace-nowrap text-slate-300 text-sm font-medium" href="#experiencia">Experiência</a>
+      <a class="nav-editorial whitespace-nowrap text-slate-300 text-sm font-medium" href="#habilidades">Competências</a>
+      <a class="nav-editorial whitespace-nowrap text-slate-300 text-sm font-medium" href="#educacao">Formação</a>
+      <a class="nav-editorial whitespace-nowrap text-slate-300 text-sm font-medium" href="#publicacoes">Publicações</a>
+      <a class="nav-editorial whitespace-nowrap text-slate-300 text-sm font-medium" href="index.html">Página Inicial</a>
+    </nav>
+
+    <!-- Trailing Actions -->
+    <div class="flex items-center gap-3 shrink-0">
+      <a class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 cut-sm border border-slate-700 text-slate-200 text-sm font-semibold hover:border-[#22d3ee] hover:text-[#22d3ee] transition-colors whitespace-nowrap" href="index.html">
+        <span class="material-symbols-outlined text-[17px]">home</span>
+        <span class="hidden md:inline">Portfólio</span>
       </a>
 
-      <!-- Botão Baixar PDF -->
-      <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary-container text-on-primary font-code-md text-xs font-semibold hover:opacity-95 active:scale-[0.98] transition-transform cyan-glow-subtle" href="assets/cv/Dione_Nascimento_CV.pdf" download>
-        <span class="material-symbols-outlined text-[16px]">download</span>
+      <a class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 cut-sm bg-[#22d3ee] text-[#08101c] text-sm font-bold hover:bg-[#67e8f9] active:scale-[0.98] transition-all whitespace-nowrap" download href="assets/cv/Dione_Nascimento_CV.pdf">
+        <span class="material-symbols-outlined text-[18px]">download</span>
         <span>Baixar PDF</span>
       </a>
 
-      <!-- Alternador de Tema -->
-      <button aria-label="Alternar Modo de Tema" class="w-9 h-9 rounded bg-surface-container-high laser-border flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-[0.98] transition-all" id="themeToggleBtn">
-        <span class="material-symbols-outlined text-[18px]" id="themeIcon">dark_mode</span>
+      <!-- Botão Hamburger Mobile -->
+      <button aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menu de navegação" class="lg:hidden w-10 h-10 cut-sm bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-200 hover:text-[#22d3ee] transition-colors" id="mobileMenuBtn">
+        <span class="material-symbols-outlined text-[22px]" id="mobileMenuIcon">menu</span>
       </button>
     </div>
   </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav aria-label="Menu Mobile" class="hidden lg:hidden border-t border-slate-800 bg-[#0b111e] px-4 py-5 space-y-1" id="mobileMenu">
+    <a class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-200 hover:text-[#22d3ee]" href="#experiencia">Experiência Profissional</a>
+    <a class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-200 hover:text-[#22d3ee]" href="#habilidades">Matriz de Competências</a>
+    <a class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-200 hover:text-[#22d3ee]" href="#educacao">Formação &amp; Certificações</a>
+    <a class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-200 hover:text-[#22d3ee]" href="#publicacoes">Publicações Técnicas</a>
+    <a class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-200 hover:text-[#22d3ee]" href="index.html">Voltar à Página Inicial</a>
+    <div class="pt-4 mt-2 border-t border-slate-800">
+      <a class="mobile-nav-link flex items-center justify-center gap-2 px-4 py-3 cut-sm bg-[#22d3ee] text-[#08101c] text-sm font-bold" download href="assets/cv/Dione_Nascimento_CV.pdf">
+        <span class="material-symbols-outlined text-[18px]">download</span>
+        <span>Baixar Currículo em PDF</span>
+      </a>
+    </div>
+  </nav>
 </header>
