@@ -18,11 +18,11 @@
 
         <!-- Botões de Ação Direta -->
         <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a class="inline-flex items-center gap-2 px-6 py-3 cut-sm bg-[#22d3ee] text-[#08101c] text-sm font-bold hover:bg-[#67e8f9] transition-colors" href="mailto:morrone.dione@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20Diagn%C3%B3stico%20%E2%80%94%20Portal%20dos%20Dados">
+          <a class="inline-flex items-center gap-2 px-6 py-3 cut-sm bg-[#22d3ee] text-[#08101c] text-sm font-bold hover:bg-[#67e8f9] transition-colors" href="mailto:contatoportaldosdados@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20Diagn%C3%B3stico%20%E2%80%94%20Portal%20dos%20Dados">
             <span class="material-symbols-outlined text-[18px]">mail</span>
             <span>Agendar por E-mail</span>
           </a>
-          <button type="button" id="copyEmailBtn" data-email="morrone.dione@gmail.com" class="inline-flex items-center gap-2 px-4 py-3 cut-sm border border-slate-600 text-slate-200 hover:border-[#22d3ee] hover:text-[#22d3ee] font-code-md text-xs font-semibold transition-colors">
+          <button type="button" id="copyEmailBtn" data-email="contatoportaldosdados@gmail.com" class="inline-flex items-center gap-2 px-4 py-3 cut-sm border border-slate-600 text-slate-200 hover:border-[#22d3ee] hover:text-[#22d3ee] font-code-md text-xs font-semibold transition-colors">
             <span class="material-symbols-outlined text-[16px]" id="copyEmailIcon">content_copy</span>
             <span id="copyEmailLabel">Copiar E-mail</span>
           </button>
@@ -30,8 +30,8 @@
 
         <!-- Links Diretos Limpos -->
         <div class="pt-6 border-t border-slate-800 space-y-3 text-sm">
-          <a class="flex items-center justify-between p-3.5 bg-[#11192c] border border-slate-800 hover:border-[#22d3ee] transition-colors group" href="mailto:morrone.dione@gmail.com">
-            <span class="font-code-md text-xs text-[#22d3ee]">morrone.dione@gmail.com</span>
+          <a class="flex items-center justify-between p-3.5 bg-[#11192c] border border-slate-800 hover:border-[#22d3ee] transition-colors group" href="mailto:contatoportaldosdados@gmail.com">
+            <span class="font-code-md text-xs text-[#22d3ee]">contatoportaldosdados@gmail.com</span>
             <span class="material-symbols-outlined text-[16px] text-slate-400 group-hover:text-[#22d3ee]">arrow_forward</span>
           </a>
           <a class="flex items-center justify-between p-3.5 bg-[#11192c] border border-slate-800 hover:border-[#22d3ee] transition-colors group" href="https://www.linkedin.com/in/dione-nascimento-37287a233/" target="_blank" rel="noopener noreferrer">
@@ -56,11 +56,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="contactName" class="block font-label-caps text-[11px] text-slate-600 font-semibold uppercase mb-1.5">Seu Nome *</label>
-              <input type="text" id="contactName" required placeholder="Ex: Roberto Silva" class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-950 text-sm border border-slate-300 focus:border-[#0891b2] focus:bg-white focus:outline-none transition-colors" />
+              <input type="text" id="contactName" required maxlength="100" placeholder="Ex: Roberto Silva" class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-950 text-sm border border-slate-300 focus:border-[#0891b2] focus:bg-white focus:outline-none transition-colors" />
             </div>
             <div>
               <label for="contactCompany" class="block font-label-caps text-[11px] text-slate-600 font-semibold uppercase mb-1.5">Empresa / Operação</label>
-              <input type="text" id="contactCompany" placeholder="Ex: Indústria / Manutenção" class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-950 text-sm border border-slate-300 focus:border-[#0891b2] focus:bg-white focus:outline-none transition-colors" />
+              <input type="text" id="contactCompany" maxlength="100" placeholder="Ex: Indústria / Manutenção" class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-950 text-sm border border-slate-300 focus:border-[#0891b2] focus:bg-white focus:outline-none transition-colors" />
             </div>
           </div>
 
@@ -78,7 +78,7 @@
 
           <div>
             <label for="contactMessage" class="block font-label-caps text-[11px] text-slate-600 font-semibold uppercase mb-1.5">Resumo do Desafio *</label>
-            <textarea id="contactMessage" rows="3" required placeholder="Descreva brevemente o objetivo, sistemas envolvidos (SAP, MES, SQL, Excel) ou o prazo esperado..." class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-950 text-sm border border-slate-300 focus:border-[#0891b2] focus:bg-white focus:outline-none transition-colors"></textarea>
+            <textarea id="contactMessage" rows="3" required maxlength="1200" placeholder="Descreva brevemente o objetivo, sistemas envolvidos (SAP, MES, SQL, Excel) ou o prazo esperado..." class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-950 text-sm border border-slate-300 focus:border-[#0891b2] focus:bg-white focus:outline-none transition-colors"></textarea>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-2">

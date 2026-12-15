@@ -143,7 +143,7 @@ Distribuído sob a licença **MIT**. Consulte [`LICENSE`](LICENSE) para mais inf
 
 ## 📬 Contato Profissional
 
-- **E-mail:** [morrone.dione@gmail.com](mailto:morrone.dione@gmail.com)
+- **E-mail:** [contatoportaldosdados@gmail.com](mailto:contatoportaldosdados@gmail.com)
 - **LinkedIn:** [linkedin.com/in/dione-nascimento-37287a233](https://www.linkedin.com/in/dione-nascimento-37287a233/)
 - **GitHub:** [github.com/PortalDosDados](https://github.com/PortalDosDados)
 - **YouTube:** [youtube.com/@Portal_dos_Dados](https://www.youtube.com/@Portal_dos_Dados)

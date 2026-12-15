@@ -14,7 +14,7 @@
 const PORTFOLIO = {
   pt: {
     contact: {
-      email: 'morrone.dione@gmail.com',
+      email: 'contatoportaldosdados@gmail.com',
       linkedin: 'https://www.linkedin.com/in/dione-nascimento-37287a233/',
       github: 'https://github.com/PortalDosDados',
       youtube: 'https://www.youtube.com/@Portal_dos_Dados',

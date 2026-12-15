@@ -328,7 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let copyResetTimer = null;
 
     copyEmailBtn.addEventListener('click', async () => {
-      const email = copyEmailBtn.getAttribute('data-email') || 'morrone.dione@gmail.com';
+      const email = copyEmailBtn.getAttribute('data-email') || 'contatoportaldosdados@gmail.com';
       const copied = await copyTextToClipboard(email);
       if (copyEmailLabel) {
         copyEmailLabel.textContent = copied ? 'E-mail copiado!' : email;
@@ -347,7 +347,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const contactForm = document.getElementById('contactInteractiveForm');
   if (contactForm) {
     const contactConfig = (window.PORTFOLIO && window.PORTFOLIO.pt && window.PORTFOLIO.pt.contact) || {};
-    const CONTACT_EMAIL = contactConfig.email || 'morrone.dione@gmail.com';
+    const CONTACT_EMAIL = contactConfig.email || 'contatoportaldosdados@gmail.com';
     const LINKEDIN_URL = contactConfig.linkedin || 'https://www.linkedin.com/in/dione-nascimento-37287a233/';
     const feedback = document.getElementById('formFeedbackMessage');
     const linkedinBtn = document.getElementById('btnSubmitLinkedin');
