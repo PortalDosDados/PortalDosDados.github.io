@@ -13,6 +13,18 @@
 */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const YOUTUBE_VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
+
+  const isSafeNavigationUrl = (rawUrl) => {
+    if (typeof rawUrl !== 'string') return false;
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return false;
+    if (/^https:\/\//i.test(trimmed) || /^mailto:/i.test(trimmed)) return true;
+    // Caminho relativo local (rejeita protocolo-relativo "//" e esquemas como "javascript:")
+    if (trimmed.startsWith('//')) return false;
+    return !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed);
+  };
+
   // 0. Barra de Progresso de Leitura
   const readingProgressEl = document.getElementById('readingProgress');
   if (readingProgressEl) {
@@ -236,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const playAction = () => {
       const videoId = facade.getAttribute('data-video-id');
       const videoTitle = facade.getAttribute('data-video-title') || 'Vídeo do YouTube';
-      if (!videoId || facade.dataset.loaded === 'true') return;
+      if (!videoId || !YOUTUBE_VIDEO_ID_PATTERN.test(videoId) || facade.dataset.loaded === 'true') return;
 
       facade.dataset.loaded = 'true';
       facade.innerHTML = '';
@@ -247,6 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`
       );
       iframe.setAttribute('title', videoTitle);
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       iframe.setAttribute(
         'allow',
         'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
@@ -263,6 +276,22 @@ document.addEventListener('DOMContentLoaded', () => {
         playAction();
       }
     });
+  });
+
+  // 8b. Fallback seguro de thumbnails (substitui onerror inline)
+  document.querySelectorAll('img[data-fallback-src]').forEach((thumbImg) => {
+    const applyFallbackThumb = () => {
+      if (thumbImg.dataset.fallbackApplied === 'true') return;
+      const fallbackSrc = thumbImg.getAttribute('data-fallback-src');
+      if (fallbackSrc && isSafeNavigationUrl(fallbackSrc)) {
+        thumbImg.dataset.fallbackApplied = 'true';
+        thumbImg.src = fallbackSrc;
+      }
+    };
+    thumbImg.addEventListener('error', applyFallbackThumb);
+    if (thumbImg.complete && thumbImg.naturalWidth === 0) {
+      applyFallbackThumb();
+    }
   });
 
   // 9. Utilitário de Cópia + Botão Copiar E-mail + Formulário Interativo (E-mail / LinkedIn)
@@ -336,7 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!feedback) return;
       feedback.textContent = '';
       feedback.appendChild(document.createTextNode(text));
-      if (linkHref && linkLabel) {
+      if (linkHref && linkLabel && isSafeNavigationUrl(linkHref)) {
         const link = document.createElement('a');
         link.href = linkHref;
         if (linkHref.startsWith('http')) {

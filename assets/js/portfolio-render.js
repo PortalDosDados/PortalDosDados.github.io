@@ -12,6 +12,16 @@
     neutral: 'text-slate-950',
   };
 
+  function isSafePortfolioUrl(rawUrl) {
+    if (typeof rawUrl !== 'string') return false;
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return false;
+    if (/^https:\/\//i.test(trimmed)) return true;
+    // Caminho relativo local (rejeita protocolo-relativo "//" e esquemas como "javascript:")
+    if (trimmed.startsWith('//')) return false;
+    return !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed);
+  }
+
   function createEl(tag, className, textContent) {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -51,7 +61,7 @@
     card.appendChild(topBar);
 
     // Preview opcional (exibido automaticamente se project.image for informado)
-    if (project.image) {
+    if (project.image && isSafePortfolioUrl(project.image)) {
       const mediaWrap = createEl('div', 'relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden');
       const img = createEl('img', 'w-full h-full object-cover');
       img.src = project.image;
@@ -120,6 +130,7 @@
     if (Array.isArray(project.links) && project.links.length > 0) {
       const linksWrap = createEl('div', 'flex flex-wrap items-center gap-2');
       project.links.forEach((item) => {
+        if (!isSafePortfolioUrl(item.url)) return;
         const anchor = createEl(
           'a',
           'inline-flex items-center gap-1.5 px-3.5 py-1.5 cut-sm border border-slate-900 text-slate-950 hover:bg-slate-950 hover:text-white font-body-sm text-xs font-bold transition-colors'
@@ -145,7 +156,7 @@
     card.appendChild(quoteText);
 
     const footer = createEl('footer', 'pt-3 border-t border-slate-200 flex items-center gap-3');
-    if (item.avatar) {
+    if (item.avatar && isSafePortfolioUrl(item.avatar)) {
       const avatar = createEl('img', 'w-10 h-10 rounded-full object-cover border border-slate-200');
       avatar.src = item.avatar;
       avatar.alt = `Foto de ${item.author}`;

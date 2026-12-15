@@ -45,7 +45,11 @@ function render(file, stack = []) {
     .map((line) => {
       const match = INCLUDE_RE.exec(line);
       if (!match) return line;
-      const target = path.join(SRC_DIR, match[2]);
+      const target = path.resolve(SRC_DIR, match[2]);
+      const relativeToSrc = path.relative(SRC_DIR, target);
+      if (relativeToSrc.startsWith('..') || path.isAbsolute(relativeToSrc)) {
+        throw new Error(`Include fora de src/ bloqueado: ${match[2]} (em ${path.relative(ROOT, file)})`);
+      }
       if (!fs.existsSync(target)) {
         throw new Error(`Include não encontrado: ${match[2]} (em ${path.relative(ROOT, file)})`);
       }
