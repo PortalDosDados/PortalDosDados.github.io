@@ -24,7 +24,6 @@ const PORTFOLIO = {
     stats: [
       { value: 15, suffix: '+', label: 'Anos na indústria' },
       { value: 50, suffix: '+', label: 'Soluções de BI e automação' },
-      { value: 4, suffix: '+', label: 'Anos capacitando profissionais' },
     ],
 
     projectCategories: [
@@ -130,7 +129,7 @@ const PORTFOLIO = {
       {
         id: 'gabscan-omr',
         ref: '004-APP-GABSCAN-OMR',
-        featured: true,
+        featured: false,
         category: 'mobile',
         title: 'GabScan — Corretor Inteligente de Provas OMR (100% Offline-First)',
         problem:
@@ -355,7 +354,7 @@ const PORTFOLIO = {
     education: [
       {
         title: 'Engenharia de Produção',
-        detail: 'Cursando 7º Semestre · Estácio',
+        detail: 'Cursando 8º Semestre · Estácio',
         type: 'Graduação',
       },
       {

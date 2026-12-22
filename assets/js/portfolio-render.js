@@ -182,9 +182,11 @@
     if (projectsGrid && Array.isArray(pt.projects)) {
       projectsGrid.innerHTML = '';
       const fragment = document.createDocumentFragment();
-      pt.projects.forEach((project) => {
-        fragment.appendChild(buildProjectCard(project));
-      });
+      pt.projects
+        .filter((project) => project.featured !== false)
+        .forEach((project) => {
+          fragment.appendChild(buildProjectCard(project));
+        });
       projectsGrid.appendChild(fragment);
     }
 
