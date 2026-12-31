@@ -110,7 +110,7 @@ const PORTFOLIO = {
         ref: '002-BI-PORTAL-AM',
         featured: true,
         category: 'bi',
-        title: 'Portal de Indicadores de Manutenção — ArcelorMittal',
+        title: 'Portal de Indicadores de Manutenção',
         problem:
           'Dispersão e complexidade de integração de dados multi-origem industriais (SAP, MES e SGI), demandando geração manual de relatórios e dificultando decisões rápidas.',
         solution:
@@ -124,7 +124,7 @@ const PORTFOLIO = {
           { value: 'KPIs', label: 'MTBF · MTTR · Backlog', tone: 'neutral' },
         ],
         tech: ['Power BI', 'DAX', 'SAP', 'MES', 'SGI', 'Modelagem de Dados'],
-        context: 'ArcelorMittal Pecém',
+        context: 'Indústria Siderúrgica',
       },
       {
         id: 'pm-mobit',
@@ -174,7 +174,7 @@ const PORTFOLIO = {
         ref: '005-PY-DISPONIBILIDADE',
         featured: true,
         category: 'python',
-        title: 'App para Cálculo de Disponibilidade de Equipamentos — ArcelorMittal',
+        title: 'App para Cálculo de Disponibilidade de Equipamentos',
         problem:
           'Extração e tratamento manual recorrente de dados operacionais do sistema MES para cálculo da disponibilidade dos equipamentos industriais.',
         solution:
@@ -188,14 +188,14 @@ const PORTFOLIO = {
           { value: 'Excel', label: 'Exportação Pronta', tone: 'neutral' },
         ],
         tech: ['Python', 'Pandas', 'MES', 'Excel'],
-        context: 'ArcelorMittal Pecém',
+        context: 'Indústria Siderúrgica',
       },
       {
         id: 'inconsistencias-contabeis',
         ref: '006-PY-AUDITORIA-CONTABIL',
         featured: true,
         category: 'python',
-        title: 'Automação em Python para Inconsistências Contábeis — ArcelorMittal',
+        title: 'Automação em Python para Inconsistências Contábeis',
         problem:
           'Processo manual e vulnerável a erros na integração e conferência de múltiplas planilhas Excel para validação contábil entre custos fixos e variáveis.',
         solution:
@@ -209,14 +209,14 @@ const PORTFOLIO = {
           { value: 'Custos', label: 'Fixos vs. Variáveis', tone: 'secondary' },
         ],
         tech: ['Python', 'Pandas', 'Excel', 'Regras de Validação', 'Auditoria'],
-        context: 'ArcelorMittal Pecém',
+        context: 'Indústria Siderúrgica',
       },
       {
         id: 'inconsistencias-requisicoes',
         ref: '007-PY-REQUISICOES-COMPRA',
         featured: true,
         category: 'python',
-        title: 'Automação em Python para Inconsistências em Requisições de Compra — ArcelorMittal',
+        title: 'Automação em Python para Inconsistências em Requisições de Compra',
         problem:
           'Erros de classificação e divergências de centros de custo em requisições de compras identificados tardiamente, gerando retrabalho e inconsistências orçamentárias.',
         solution:
@@ -230,7 +230,7 @@ const PORTFOLIO = {
           { value: 'Power BI', label: 'Painel de Conformidade', tone: 'neutral' },
         ],
         tech: ['Python', 'Power BI', 'Pandas', 'Centros de Custo', 'Validação'],
-        context: 'ArcelorMittal Pecém',
+        context: 'Indústria Siderúrgica',
       },
     ],
 
