@@ -65,10 +65,10 @@ const PORTFOLIO = {
       },
       {
         id: 'dashboard-custos-manutencao',
-        ref: '001-BI-CUSTOS-AVINE',
+        ref: '001-BI-CUSTOS-MANUTENCAO',
         featured: true,
         category: 'bi',
-        title: 'Dashboard de Custos de Manutenção — Avine',
+        title: 'Dashboard de Custos de Manutenção',
         problem:
           'Projeto de BI iniciado por consultoria e interrompido, com dados descentralizados e bases espalhadas entre MySQL e planilhas Excel manuais.',
         solution:
@@ -82,7 +82,28 @@ const PORTFOLIO = {
           { value: 'DAX', label: 'Regras Auditadas', tone: 'neutral' },
         ],
         tech: ['Power BI', 'DAX', 'MySQL', 'Excel', 'Modelagem Relacional'],
-        context: 'Avine · Consultoria PJ',
+        context: 'Indústria de Alimentos · Consultoria',
+      },
+      {
+        id: 'etl-bi-orcado-realizado-manutencao',
+        ref: '009-ETL-BI-ORCADO-REALIZADO',
+        featured: true,
+        category: 'bi',
+        title: 'Pipeline ETL e BI de Orçado × Realizado de Manutenção',
+        problem:
+          'O controle orçamentário de manutenção dependia de planilhas pesadas e macros VBA legadas, suscetíveis a dupla contagem entre notas fiscais e saídas de almoxarifado, lentidão no processamento mensal (~6 min), ausência de trilha de auditoria e dificuldade para rastrear e justificar desvios item a item.',
+        solution:
+          'Desenvolvimento de pipeline ETL modular em Python (Pandas/PyArrow) com leitura em memória, cache Parquet inteligente e regras contábeis automatizadas (prevenção de dupla contagem, créditos tributários, devoluções e fallback de preços históricos). Entrega de Modelo Estrela (10 tabelas Parquet), painel Power BI em .pbip com 5 páginas (incluindo Curva ABC e gestão de justificativas preservadas entre execuções) e aplicativo desktop portátil em CustomTkinter com runtime Python embarcado — pronto para uso no Windows sem instalação prévia.',
+        result:
+          'Redução de 90% no tempo de processamento mensal de ETL (~35s), eliminação completa de macros VBA e de necessidade de instalação local, e fechamento orçamentário 100% auditado com histórico preservado de justificativas.',
+        highlight: 'ETL + BI Portátil',
+        metrics: [
+          { value: '−90%', label: 'Tempo de ETL (~35s)', tone: 'tertiary' },
+          { value: 'Zero', label: 'Macros ou Instalação', tone: 'primary' },
+          { value: '100%', label: 'Fechamento Auditado', tone: 'neutral' },
+        ],
+        tech: ['Python', 'Parquet (Star Schema)', 'Power BI (PBIP)', 'DAX', 'CustomTkinter'],
+        context: 'Indústria de Alimentos · Consultoria',
       },
       {
         id: 'portal-indicadores',
